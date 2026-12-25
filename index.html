@@ -10,7 +10,6 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="الامتحانات">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-
 <meta name="color-scheme" content="dark">
 <title>جدول امتحانات الترم الأول</title>
 <style>
@@ -73,7 +72,7 @@ body {
     padding-top: 14px;
 }
 
-/* countdown hero (days only) */
+/* countdown hero (days + hours + minutes) */
 .exm-hero {
     border: 1px solid rgba(255, 255, 255, 0.14);
     border-radius: 20px;
@@ -84,8 +83,11 @@ body {
 .exm-hero-k { font-size: 12px; font-weight: 700; }
 .exm-hero-n { font-size: 22px; font-weight: 800; line-height: 1.35; color: #F6FBFD; margin-top: 3px; }
 .exm-hero-m { font-size: 12.5px; line-height: 1.65; color: #A8BDC9; margin-top: 2px; }
-.exm-cd { display: flex; align-items: baseline; gap: 9px; margin-top: 12px; }
-.exm-cd-k { font-size: 13px; color: #8FA6B4; }
+.exm-cd { margin-top: 12px; display: flex; flex-direction: column; gap: 3px; }
+.exm-cd-row { display: flex; align-items: baseline; gap: 9px; }
+.exm-cd-sub { display: flex; align-items: baseline; gap: 14px; margin-top: 2px; }
+.exm-cd-u { display: inline-flex; align-items: baseline; gap: 5px; }
+.exm-cd-k { font-size: 12.5px; font-weight: 600; color: #8FA6B4; }
 .exm-cd-n {
     font-size: 54px;
     font-weight: 800;
@@ -93,11 +95,30 @@ body {
     color: #F4FAFD;
     font-variant-numeric: tabular-nums;
 }
+.exm-cd-n2 {
+    font-size: 25px;
+    font-weight: 800;
+    line-height: 1;
+    color: #DCE9F1;
+    font-variant-numeric: tabular-nums;
+}
 .exm-cd-l { font-size: 15px; font-weight: 700; color: #C6D6E0; }
+.exm-cd-l2 { font-size: 12.5px; font-weight: 700; color: #9FB4C1; }
+.exm-hero-det {
+    margin-top: 13px;
+    padding-top: 11px;
+    border-top: 1px solid rgba(255, 255, 255, 0.10);
+}
+.exm-hero-line { font-size: 12.5px; line-height: 1.7; color: #B9C9D3; margin: 0; }
+.exm-hero-line + .exm-hero-line { margin-top: 3px; }
 @media (max-width: 380px) {
     .exm-cd-n { font-size: 46px; }
+    .exm-cd-n2 { font-size: 22px; }
     .exm-hero-n { font-size: 20px; }
 }
+
+/* sections */
+.exm-sec { margin-top: 22px; }
 
 /* summary */
 .exm-sum { display: flex; flex-direction: column; gap: 14px; margin: 4px 0 6px; }
@@ -206,25 +227,23 @@ body {
 <div class="wrap">
     <h1 class="exm-h1">جدول امتحانات الترم الأول</h1>
     <div id="hero"></div>
-    <p class="exm-intro">الصفحة بتقرا تاريخ جهازك بتوقيت القاهرة، فالأيام اللي عدّت بتتظلل لوحدها كل يوم، من غير نت.</p>
-
     <div id="sum"></div>
 
-    <h2 class="exm-h2">الخريطة الزمنية</h2>
-    <div class="exm-maplegend" aria-hidden="true">
-        <span><i class="exm-sw-dec"></i>ديسمبر</span>
-        <span><i class="exm-sw-jan"></i>يناير</span>
-        <span><i class="exm-sw-feb"></i>فبراير</span>
-        <span><i class="exm-sw-mar"></i>مارس</span>
-    </div>
-    <div class="exm-mapwrap"><div class="exm-map" id="map" role="table" aria-label="الخريطة الزمنية للامتحانات"></div></div>
-    <p class="exm-note">المربعات المخططة إجازة · المربع المحدد بالأزرق بداية الترم التاني ١٣ مارس</p>
-    <p class="exm-note">اند الباطنة كله ٧٢ درجة = ٢٠ يوم ١٢ يناير + ٥٢ يوم ١٩ يناير (٤٢ أوسكي + ١٠ لونج كيز)</p>
+    <section class="exm-sec">
+        <div class="exm-maplegend" aria-hidden="true">
+            <span><i class="exm-sw-dec"></i>ديسمبر</span>
+            <span><i class="exm-sw-jan"></i>يناير</span>
+            <span><i class="exm-sw-feb"></i>فبراير</span>
+            <span><i class="exm-sw-mar"></i>مارس</span>
+        </div>
+        <div class="exm-mapwrap"><div class="exm-map" id="map" role="table" aria-label="الخريطة الزمنية للامتحانات"></div></div>
+        <p class="exm-note">المربعات المخططة إجازة</p>
+        <p class="exm-note">اند الباطنة كله ٧٢ درجة = ٢٠ يوم ١٢ يناير + ٥٢ يوم ١٩ يناير (٤٢ أوسكي + ١٠ لونج كيز)</p>
+    </section>
 
-    <h2 class="exm-h2">تفاصيل الأيام</h2>
-    <div class="exm-cards" id="cards"></div>
-
-    <p class="exm-close">التاريخ بيتحسب من ساعة جهازك بتوقيت القاهرة. البيانات زي آخر نسخة من جدول الترم الأول.</p>
+    <section class="exm-sec">
+        <div class="exm-cards" id="cards"></div>
+    </section>
 </div>
 
 <script>
@@ -244,18 +263,20 @@ body {
     function pad(v) { return v.length < 2 ? "0" + v : v; }
     function iso(d, m) { return MONTH_YEAR[m] + "-" + pad(String(MONTH_NUM[m])) + "-" + pad(d); }
 
+    /* time: وقت بدء الامتحان HH:MM بتوقيت القاهرة. null = الوقت مش معروف،
+       فالعداد بيحسب لبداية يوم الامتحان نفسه. */
     var EXAMS = [
-        { id: "ps", name: "Patient Safety", iso: "2026-12-24", dateLabel: "٢٤ ديسمبر", lines: ["خلص · الامتحان عدّى"], gap: null },
-        { id: "em", name: "End Module", iso: "2027-01-12", dateLabel: "١٢ يناير",
+        { id: "ps", name: "Patient Safety", iso: "2026-12-24", dateLabel: "٢٤ ديسمبر", time: null, lines: ["خلص · الامتحان عدّى"], gap: null },
+        { id: "em", name: "End Module", iso: "2027-01-12", dateLabel: "١٢ يناير", time: null,
           lines: ["٢٠ درجة · ١٠ اند نظري + ١٠ سبوتس", "اند نظري الباطنة والأورام · سبوتس الباطنة · عملي الأورام"], gap: "قبله: ١٨ يوم" },
-        { id: "eo", name: "End OSCE", iso: "2027-01-19", dateLabel: "١٩ يناير",
+        { id: "eo", name: "End OSCE", iso: "2027-01-19", dateLabel: "١٩ يناير", time: null,
           lines: ["مجموعة A12 · التلات ١٩ يناير", "٤٢ درجة على ٦ لجان (٧ لكل لجنة) + ١٠ لونج كيز", "لجنة لكل برانش + لجنة General Examination (منهج BCS 2)"], gap: "قبله: ٦ أيام" },
-        { id: "fo", name: "Final OSCE", iso: "2027-02-08", dateLabel: "٨ فبراير", lines: ["مجموعة A12 · الاثنين ٨ فبراير"], gap: "قبله: ١٩ يوم" },
-        { id: "b1", name: "باطنة ١", iso: "2027-02-15", dateLabel: "١٥ فبراير", lines: ["٧٢ درجة · ٣ ساعات · GIT + Nephrology"], gap: "قبله: ٦ أيام" },
-        { id: "b2", name: "باطنة ٢", iso: "2027-02-21", dateLabel: "٢١ فبراير", lines: ["٤٨ درجة · ساعتين · Endocrinology + Rheumatology"], gap: "قبله: ٥ أيام" },
-        { id: "b3", name: "باطنة ٣ + PS", iso: "2027-02-27", dateLabel: "٢٧ فبراير",
+        { id: "fo", name: "Final OSCE", iso: "2027-02-08", dateLabel: "٨ فبراير", time: null, lines: ["مجموعة A12 · الاثنين ٨ فبراير"], gap: "قبله: ١٩ يوم" },
+        { id: "b1", name: "باطنة ١", iso: "2027-02-15", dateLabel: "١٥ فبراير", time: null, lines: ["٧٢ درجة · ٣ ساعات · GIT + Nephrology"], gap: "قبله: ٦ أيام" },
+        { id: "b2", name: "باطنة ٢", iso: "2027-02-21", dateLabel: "٢١ فبراير", time: null, lines: ["٤٨ درجة · ساعتين · Endocrinology + Rheumatology"], gap: "قبله: ٥ أيام" },
+        { id: "b3", name: "باطنة ٣ + PS", iso: "2027-02-27", dateLabel: "٢٧ فبراير", time: null,
           lines: ["٥٠ درجة — باطنة ٣: ٣٦ (Hematology ٢٤ + Oncology ١٢) · PS: ١٤", "باطنة ٣ ساعة ونص + بريك ربع ساعة", "(ممنوع الخروج من اللجان) · PS نص ساعة"], gap: "قبله: ٥ أيام" },
-        { id: "sh", name: "الشرعي وسموم", iso: "2027-03-07", dateLabel: "٧ مارس", lines: ["٦٠ درجة · ساعتين ونص"], gap: "قبله: ٧ أيام" }
+        { id: "sh", name: "الشرعي وسموم", iso: "2027-03-07", dateLabel: "٧ مارس", time: null, lines: ["٦٠ درجة · ساعتين ونص"], gap: "قبله: ٧ أيام" }
     ];
 
     function D(d, m, o) { var c = { k: "day", d: d, m: m }; if (o && o.hol) c.hol = true; if (o && o.start) c.start = true; return c; }
@@ -300,6 +321,7 @@ body {
         return Math.round(Date.UTC(Number(p[0]), Number(p[1]) - 1, Number(p[2])) / 86400000);
     }
     function daysBetween(from, to) { return dayIndex(to) - dayIndex(from); }
+    function daysLeft(e) { return Math.max(0, Math.floor((examTargetMs(e) - Date.now()) / 86400000)); }
     function weekdayOf(isoDate) {
         var p = isoDate.split("-");
         return WEEKDAYS[(new Date(Date.UTC(Number(p[0]), Number(p[1]) - 1, Number(p[2]))).getUTCDay() + 1) % 7];
@@ -316,20 +338,85 @@ body {
     }
 
 
+    function cairoOffsetMs(utcMs) {
+        var parts = new Intl.DateTimeFormat("en-GB", {
+            timeZone: "Africa/Cairo", year: "numeric", month: "2-digit", day: "2-digit",
+            hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false
+        }).formatToParts(new Date(utcMs));
+        var g = {}, i;
+        for (i = 0; i < parts.length; i++) g[parts[i].type] = parts[i].value;
+        var asUTC = Date.UTC(Number(g.year), Number(g.month) - 1, Number(g.day),
+            Number(g.hour) % 24, Number(g.minute), Number(g.second));
+        return asUTC - Math.floor(utcMs / 1000) * 1000;
+    }
+    function cairoInstant(y, m, d, hh, mm) {
+        var guess = Date.UTC(y, m - 1, d, hh, mm, 0);
+        var off = cairoOffsetMs(guess);
+        var t = guess - off;
+        var off2 = cairoOffsetMs(t);
+        if (off2 !== off) t = guess - off2;
+        return t;
+    }
+    function examTargetMs(e) {
+        var p = e.iso.split("-");
+        var y = Number(p[0]), m = Number(p[1]), d = Number(p[2]);
+        if (e.time) {
+            var q = String(e.time).split(":");
+            return cairoInstant(y, m, d, Number(q[0]), Number(q[1]));
+        }
+        return cairoInstant(y, m, d, 0, 0);
+    }
+    var CD = { target: 0 };
+    function cdParts(ms) {
+        var diff = Math.max(0, ms - Date.now());
+        var mins = Math.floor(diff / 60000);
+        return { d: Math.floor(mins / 1440), h: Math.floor((mins % 1440) / 60), m: mins % 60, ms: diff };
+    }
+    function tickCd() {
+        if (!CD.target) return;
+        var p = cdParts(CD.target);
+        var dEl = document.getElementById("cdD");
+        var hEl = document.getElementById("cdH");
+        var mEl = document.getElementById("cdM");
+        if (!dEl || !hEl || !mEl) return;
+        dEl.textContent = ar(p.d);
+        hEl.textContent = ar(pad(String(p.h)));
+        mEl.textContent = ar(pad(String(p.m)));
+        if (p.ms <= 0) { CD.target = 0; render(true); }
+    }
+
     function renderHero(today, next, todayExam) {
         if (!next) {
+            CD.target = 0;
             return '<div class="exm-hero"><div class="exm-hero-k">خلصت</div>' +
                 '<div class="exm-hero-n">كل الامتحانات خلصت</div>' +
                 '<div class="exm-hero-m">الترم التاني يبدأ ١٣ مارس</div></div>';
         }
         var c = COLOR[next.id];
-        var days = daysBetween(today, next.iso);
         var out = '<div class="exm-hero" style="border-color:' + c + '88;background:linear-gradient(to left,' + c + '2E,' + c + '0F)">';
         if (todayExam) out += '<div class="exm-hero-now" style="color:' + COLOR[todayExam.id] + '">النهارده امتحان ' + esc(todayExam.name) + "</div>";
         out += '<div class="exm-hero-k" style="color:' + c + '">الجاي</div>';
         out += '<div class="exm-hero-n">' + esc(next.name) + "</div>";
         out += '<div class="exm-hero-m">' + weekdayOf(next.iso) + " " + esc(next.dateLabel) + "</div>";
-        out += '<div class="exm-cd"><span class="exm-cd-k">باقي</span><span class="exm-cd-n">' + ar(days) + '</span><span class="exm-cd-l">' + "يوم</span></div>";
+
+        var cdExam = next, exact = !!next.time;
+        if (todayExam && todayExam.time && examTargetMs(todayExam) > Date.now()) {
+            cdExam = todayExam;
+            exact = true;
+        }
+        CD.target = examTargetMs(cdExam);
+        var p = cdParts(CD.target);
+        out += '<div class="exm-cd">';
+        out += '<div class="exm-cd-k">' + (exact ? "باقي على الامتحان" : "باقي على يوم الامتحان") + '</div>';
+        out += '<div class="exm-cd-row"><span class="exm-cd-n" id="cdD">' + ar(p.d) + '</span><span class="exm-cd-l">يوم</span></div>';
+        out += '<div class="exm-cd-sub">' +
+            '<span class="exm-cd-u"><span class="exm-cd-n2" id="cdH">' + ar(pad(String(p.h))) + '</span><span class="exm-cd-l2">ساعة</span></span>' +
+            '<span class="exm-cd-u"><span class="exm-cd-n2" id="cdM">' + ar(pad(String(p.m))) + '</span><span class="exm-cd-l2">دقيقة</span></span>' +
+            '</div>';
+        out += '</div>';
+        out += '<div class="exm-hero-det">';
+        for (var li = 0; li < next.lines.length; li++) out += '<p class="exm-hero-line">' + esc(next.lines[li]) + "</p>";
+        out += "</div>";
         out += "</div>";
         return out;
     }
@@ -344,9 +431,6 @@ body {
         }
         var next = upcoming.length ? upcoming[0] : null;
         var out = '<div class="exm-sum">';
-
-        out += '<div class="exm-counts"><span>عدّى ' + ar(passed.length) + " من " + ar(EXAMS.length) +
-            '</span><span class="exm-dot" aria-hidden="true">·</span><span>فاضل ' + ar(upcoming.length) + '</span></div>';
 
         out += '<div class="exm-split"><div class="exm-side"><div class="exm-side-k">اللي عدّى</div>';
         if (!passed.length) out += '<div class="exm-side-empty">لسه مفيش امتحان عدّى</div>';
@@ -368,7 +452,7 @@ body {
                 var isNext = next && e.id === next.id;
                 out += '<li' + (isNext ? ' class="is-next"' : "") + '><span class="exm-left-n"' +
                     (isNext ? ' style="color:' + COLOR[e.id] + '"' : "") + ">" + esc(e.name) + "</span>" +
-                    '<span class="exm-left-m">' + esc(e.dateLabel) + " · باقي " + daysWord(daysBetween(today, e.iso)) + "</span></li>";
+                    '<span class="exm-left-m">' + esc(e.dateLabel) + " · باقي " + daysWord(daysLeft(e)) + "</span></li>";
             }
             out += "</ul>";
         }
@@ -446,15 +530,17 @@ body {
             if (EXAMS[i].iso === today) todayExam = EXAMS[i];
         }
         elHero.innerHTML = renderHero(today, next, todayExam);
+        tickCd();
         elSum.innerHTML = renderSummary(today);
         elMap.innerHTML = renderMap(today);
         elCards.innerHTML = renderCards(today);
     }
 
     render(true);
+    setInterval(tickCd, 1000);
     setInterval(function () { render(false); }, 60000);
-    document.addEventListener("visibilitychange", function () { if (!document.hidden) render(false); });
-    window.addEventListener("pageshow", function () { render(false); });
+    document.addEventListener("visibilitychange", function () { if (!document.hidden) { render(false); tickCd(); } });
+    window.addEventListener("pageshow", function () { render(false); tickCd(); });
 })();
 </script>
 
