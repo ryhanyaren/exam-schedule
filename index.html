@@ -117,6 +117,23 @@ body {
     .exm-hero-n { font-size: 20px; }
 }
 
+/* oncology lectures (not exams) */
+.exm-lec {
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    background: rgba(255, 255, 255, 0.022);
+    border-radius: 14px;
+    padding: 10px 14px 11px;
+    margin: -4px 0 15px;
+}
+.exm-lec-k { font-size: 11.5px; font-weight: 700; color: #8FA6B4; margin-bottom: 6px; }
+.exm-lec-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 5px; }
+.exm-lec-list li { display: flex; align-items: baseline; gap: 8px; font-size: 12.5px; line-height: 1.55; }
+.exm-lec-d { font-weight: 700; color: #C6D6E0; white-space: nowrap; }
+.exm-lec-t { color: #93A8B5; }
+.exm-lec-list li.is-last { background: rgba(201, 162, 74, 0.12); border-radius: 8px; padding: 2px 8px; margin: 0 -8px; }
+.exm-lec-list li.is-last .exm-lec-d { color: #E2C27E; }
+.exm-lec-list li.is-last .exm-lec-t { color: #D6C39A; }
+
 /* sections */
 .exm-sec { margin-top: 22px; }
 
@@ -227,6 +244,7 @@ body {
 <div class="wrap">
     <h1 class="exm-h1">جدول امتحانات الترم الأول</h1>
     <div id="hero"></div>
+    <div id="lec"></div>
     <div id="sum"></div>
 
     <section class="exm-sec">
@@ -387,6 +405,23 @@ body {
         if (p.ms <= 0) { CD.target = 0; render(true); }
     }
 
+    var LECTURES = [
+        { d: "الأربع ٣٠/١٢", t: "محاضرة أورام · ١٠–١٢ · مدرج الدور التالت", last: false },
+        { d: "الخميس ٣١/١٢", t: "نفس الميعاد", last: false },
+        { d: "الأربع ٦/١", t: "آخر محاضرة · نفس الميعاد", last: true }
+    ];
+    function renderLec(today) {
+        if (today > "2027-01-06") return "";
+        var out = '<div class="exm-lec"><div class="exm-lec-k">محاضرات أورام</div><ul class="exm-lec-list">';
+        for (var i = 0; i < LECTURES.length; i++) {
+            out += '<li' + (LECTURES[i].last ? ' class="is-last"' : '') +
+                '><span class="exm-lec-d">' + esc(LECTURES[i].d) + '</span>' +
+                '<span class="exm-lec-t">' + esc(LECTURES[i].t) + '</span></li>';
+        }
+        out += "</ul></div>";
+        return out;
+    }
+
     function renderHero(today, next, todayExam) {
         if (!next) {
             CD.target = 0;
@@ -518,6 +553,7 @@ body {
     var elHero = document.getElementById("hero");
     var elSum = document.getElementById("sum");
     var elMap = document.getElementById("map");
+    var elLec = document.getElementById("lec");
     var elCards = document.getElementById("cards");
     var lastToday = null;
 
@@ -533,6 +569,7 @@ body {
         }
         elHero.innerHTML = renderHero(today, next, todayExam);
         tickCd();
+        elLec.innerHTML = renderLec(today);
         elSum.innerHTML = renderSummary(today);
         elMap.innerHTML = renderMap(today);
         elCards.innerHTML = renderCards(today);
