@@ -1,9 +1,13 @@
-const CACHE = "exam-schedule-v5";
-const ASSETS = ["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./icon-512-maskable.png"];
+const CACHE = "exam-schedule-v6";
+const ASSETS = ["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./icon-512-maskable.png", "./old/", "./old/index.html"];
 
 self.addEventListener("install", function (event) {
     event.waitUntil(
-        caches.open(CACHE).then(function (cache) { return cache.addAll(ASSETS); }).then(function () { return self.skipWaiting(); })
+        caches.open(CACHE).then(function (cache) {
+            return Promise.all(ASSETS.map(function (u) {
+                return cache.add(u).catch(function () {});
+            }));
+        }).then(function () { return self.skipWaiting(); })
     );
 });
 
@@ -17,6 +21,16 @@ self.addEventListener("activate", function (event) {
 
 self.addEventListener("fetch", function (event) {
     if (event.request.method !== "GET") return;
+    if (event.request.mode === "navigate") {
+        event.respondWith(
+            fetch(event.request).then(function (res) {
+                var copy = res.clone();
+                caches.open(CACHE).then(function (cache) { cache.put(event.request, copy); });
+                return res;
+            }).catch(function () { return caches.match(event.request).then(function (hit) { return hit || caches.match("./index.html"); }); })
+        );
+        return;
+    }
     event.respondWith(
         caches.match(event.request).then(function (hit) {
             if (hit) return hit;
@@ -24,7 +38,7 @@ self.addEventListener("fetch", function (event) {
                 var copy = res.clone();
                 caches.open(CACHE).then(function (cache) { cache.put(event.request, copy); });
                 return res;
-            }).catch(function () { return caches.match("./index.html"); });
+            });
         })
     );
 });
