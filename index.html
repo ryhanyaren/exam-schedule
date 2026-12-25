@@ -1,0 +1,469 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0C161D">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="الامتحانات">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
+<meta name="color-scheme" content="dark">
+<title>جدول امتحانات الترم الأول</title>
+<style>
+:root {
+    color-scheme: dark;
+    --bg: #0C161D;
+    --ink: #E9F1F6;
+    --ink-2: #B9C9D3;
+    --ink-3: #8FA6B4;
+    --ink-4: #7D93A1;
+    --teal: #7FD0B8;
+    --exm-dec: rgba(196, 138, 54, 0.15);
+    --exm-jan: rgba(72, 124, 196, 0.17);
+    --exm-feb: rgba(70, 150, 105, 0.16);
+    --exm-mar: rgba(196, 84, 112, 0.17);
+    --font: "Noto Sans Arabic", "Noto Kufi Arabic", "Segoe UI", Tahoma, system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+}
+.wrap { max-width: 760px; margin: 0 auto; padding: 18px 14px 34px; }
+.exm-h1 {
+    font-size: 22px;
+    line-height: 1.45;
+    font-weight: 800;
+    margin: 0 0 10px;
+    letter-spacing: -0.2px;
+}
+.exm-fact {
+    font-size: 14px;
+    font-weight: 700;
+    color: #9FE0CE;
+    margin: 0 0 10px;
+}
+.exm-intro {
+    font-size: 13px;
+    line-height: 1.75;
+    color: #A8BDC9;
+    margin: 0 0 18px;
+}
+.exm-h2 {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--ink);
+    margin: 24px 0 10px;
+}
+.exm-close {
+    font-size: 12px;
+    line-height: 1.8;
+    color: var(--ink-4);
+    margin: 28px 0 0;
+    border-top: 1px solid rgba(255,255,255,0.08);
+    padding-top: 14px;
+}
+
+/* countdown hero (days only) */
+.exm-hero {
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 20px;
+    padding: 15px 17px 17px;
+    margin: 0 0 16px;
+}
+.exm-hero-now { font-size: 12.5px; font-weight: 700; margin-bottom: 4px; }
+.exm-hero-k { font-size: 12px; font-weight: 700; }
+.exm-hero-n { font-size: 22px; font-weight: 800; line-height: 1.35; color: #F6FBFD; margin-top: 3px; }
+.exm-hero-m { font-size: 12.5px; line-height: 1.65; color: #A8BDC9; margin-top: 2px; }
+.exm-cd { display: flex; align-items: baseline; gap: 9px; margin-top: 12px; }
+.exm-cd-k { font-size: 13px; color: #8FA6B4; }
+.exm-cd-n {
+    font-size: 54px;
+    font-weight: 800;
+    line-height: 0.95;
+    color: #F4FAFD;
+    font-variant-numeric: tabular-nums;
+}
+.exm-cd-l { font-size: 15px; font-weight: 700; color: #C6D6E0; }
+@media (max-width: 380px) {
+    .exm-cd-n { font-size: 46px; }
+    .exm-hero-n { font-size: 20px; }
+}
+
+/* summary */
+.exm-sum { display: flex; flex-direction: column; gap: 14px; margin: 4px 0 6px; }
+.exm-lead {
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 18px;
+    padding: 14px 18px 16px;
+    background: rgba(255, 255, 255, 0.04);
+}
+.exm-lead-k { font-size: 12px; font-weight: 600; color: #9CB1BF; }
+.exm-lead-n { font-size: 22px; font-weight: 700; line-height: 1.5; color: #F4F9FC; }
+.exm-lead-m { font-size: 13.5px; line-height: 1.7; color: #A8BDC9; }
+.exm-counts { display: flex; gap: 8px; align-items: center; font-size: 12.5px; color: var(--ink-3); }
+.exm-dot { opacity: 0.5; }
+.exm-split { display: flex; flex-direction: column; gap: 14px; }
+.exm-side-k { font-size: 12px; font-weight: 600; color: var(--ink-3); margin-bottom: 6px; }
+.exm-side-empty { font-size: 13px; color: var(--ink-4); }
+.exm-passed { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.exm-passed li { display: flex; align-items: center; gap: 6px; }
+.exm-pill { border: 1px solid; border-radius: 999px; padding: 1px 10px; font-size: 12px; font-weight: 600; opacity: 0.8; }
+.exm-when { font-size: 12px; color: var(--ink-4); }
+.exm-left { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.exm-left li {
+    display: flex; justify-content: space-between; align-items: baseline; gap: 10px;
+    font-size: 13px; color: var(--ink-2);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+    padding-bottom: 6px;
+}
+.exm-left li:last-child { border-bottom: 0; padding-bottom: 0; }
+.exm-left li.is-next { color: #EAF3F8; }
+.exm-left-n { font-weight: 600; }
+.exm-left-m { color: var(--ink-3); white-space: nowrap; font-size: 12px; }
+.exm-left li.is-next .exm-left-m { color: #9FE0CE; }
+
+/* timeline map */
+.exm-mapwrap { overflow-x: auto; -webkit-overflow-scrolling: touch; padding-bottom: 8px; }
+.exm-map { min-width: 0; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }
+.exm-maplegend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 12px; color: #9CB1BF; margin-bottom: 8px; }
+.exm-maplegend span { display: inline-flex; align-items: center; gap: 5px; }
+.exm-maplegend i { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
+.exm-sw-dec { background: #C48A36; }
+.exm-sw-jan { background: #487CC4; }
+.exm-sw-feb { background: #469669; }
+.exm-sw-mar { background: #C45470; }
+.exm-rail, .exm-wd-rail { display: none; }
+.exm-wd { text-align: center; white-space: nowrap; font-size: 10.5px; font-weight: 600; color: #9CB1BF; padding: 0 0 6px; }
+.exm-c { height: 50px; border-radius: 9px; display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; }
+.exm-c-empty { background: rgba(255, 255, 255, 0.035); }
+.exm-c-day { background: rgba(255, 255, 255, 0.04); }
+.exm-gn { font-size: 14px; font-weight: 600; color: #D8E5EC; line-height: 1; }
+.exm-c-day.is-hol {
+    background: repeating-linear-gradient(-45deg, rgba(122, 190, 158, 0.16) 0 5px, rgba(122, 190, 158, 0.05) 5px 10px);
+    border: 1px solid rgba(122, 190, 158, 0.22);
+}
+.exm-c-day.is-hol .exm-gn { color: #CFE9DA; }
+.exm-c-day.is-past { background: rgba(255, 255, 255, 0.028); border: 1px solid rgba(255, 255, 255, 0.055); box-shadow: none; }
+.exm-c-day.is-past .exm-gn {
+    color: #6E7E8A;
+    text-decoration: line-through;
+    text-decoration-thickness: 2px;
+    text-decoration-color: rgba(160, 180, 195, 0.72);
+}
+.exm-c-exam { flex-direction: column; gap: 1px; color: #08131A; }
+.exm-en { display: flex; flex-direction: column; font-size: 8.5px; font-weight: 700; line-height: 1.1; text-align: center; padding: 0 2px; overflow: hidden; }
+.exm-ed { font-size: 9.5px; font-weight: 700; line-height: 1; opacity: 0.72; }
+.exm-c-exam.is-done { opacity: 0.4; filter: grayscale(0.85); }
+.exm-c.is-today { box-shadow: inset 0 0 0 2px #7FD0B8; }
+.exm-rail { display: none; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; border-radius: 8px; color: transparent; }
+.exm-rail-dec { color: #E2B06A; background: rgba(196, 138, 54, 0.18); border: 1px solid rgba(196, 138, 54, 0.36); }
+.exm-rail-jan { color: #93B8EA; background: rgba(72, 124, 196, 0.2); border: 1px solid rgba(72, 124, 196, 0.4); }
+.exm-rail-feb { color: #82C9A0; background: rgba(70, 150, 105, 0.2); border: 1px solid rgba(70, 150, 105, 0.4); }
+.exm-rail-mar { color: #EA96AB; background: rgba(196, 84, 112, 0.2); border: 1px solid rgba(196, 84, 112, 0.4); }
+.exm-note { font-size: 12px; line-height: 1.7; color: var(--ink-4); margin: 6px 0 0; }
+
+/* detail cards */
+.exm-cards { display: flex; flex-direction: column; gap: 10px; }
+.exm-card { position: relative; border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 16px; padding: 11px 22px 12px 16px; overflow: hidden; }
+.exm-tab { position: absolute; inset-inline-start: 0; top: 0; bottom: 0; width: 6px; }
+.exm-card-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.exm-card-date { font-size: 17px; font-weight: 700; line-height: 1.6; }
+.exm-gap { border: 1px solid; border-radius: 999px; padding: 0 9px; font-size: 11.5px; font-weight: 700; white-space: nowrap; }
+.exm-card-name { font-size: 16px; font-weight: 700; line-height: 1.5; color: #F2F8FB; margin: 0 0 3px; }
+.exm-card-line { font-size: 13px; line-height: 1.6; color: var(--ink-2); margin: 0; }
+.exm-card.is-past { opacity: 0.62; }
+.exm-card.is-today { box-shadow: inset 0 0 0 1px #7FD0B8; }
+.exm-card-flag { display: inline-block; margin-top: 6px; font-size: 11px; font-weight: 700; color: #9FE0CE; }
+
+@media (min-width: 640px) {
+    .exm-split { flex-direction: row; gap: 24px; }
+    .exm-side { flex: 1; }
+    .exm-map { grid-template-columns: repeat(7, minmax(0, 1fr)) 54px; }
+    .exm-maplegend { display: none; }
+    .exm-rail { display: flex; }
+    .exm-wd-rail { display: block; }
+    .exm-c { height: 56px; }
+    .exm-en, .exm-ed { font-size: 12px; }
+    .exm-wd { font-size: 12px; }
+    .exm-gn { font-size: 18px; }
+}
+@media (min-width: 860px) {
+    .exm-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+    <h1 class="exm-h1">جدول امتحانات الترم الأول</h1>
+    <div id="hero"></div>
+    <p class="exm-intro">الصفحة بتقرا تاريخ جهازك بتوقيت القاهرة، فالأيام اللي عدّت بتتظلل لوحدها كل يوم، من غير نت.</p>
+
+    <div id="sum"></div>
+
+    <h2 class="exm-h2">الخريطة الزمنية</h2>
+    <div class="exm-maplegend" aria-hidden="true">
+        <span><i class="exm-sw-dec"></i>ديسمبر</span>
+        <span><i class="exm-sw-jan"></i>يناير</span>
+        <span><i class="exm-sw-feb"></i>فبراير</span>
+        <span><i class="exm-sw-mar"></i>مارس</span>
+    </div>
+    <div class="exm-mapwrap"><div class="exm-map" id="map" role="table" aria-label="الخريطة الزمنية للامتحانات"></div></div>
+    <p class="exm-note">المربعات المخططة إجازة · المربع المحدد بالأزرق بداية الترم التاني ١٣ مارس</p>
+    <p class="exm-note">اند الباطنة كله ٧٢ درجة = ٢٠ يوم ١٢ يناير + ٥٢ يوم ١٩ يناير (٤٢ أوسكي + ١٠ لونج كيز)</p>
+
+    <h2 class="exm-h2">تفاصيل الأيام</h2>
+    <div class="exm-cards" id="cards"></div>
+
+    <p class="exm-close">التاريخ بيتحسب من ساعة جهازك بتوقيت القاهرة. البيانات زي آخر نسخة من جدول الترم الأول.</p>
+</div>
+
+<script>
+(function () {
+    "use strict";
+
+    var MONTH_YEAR = { dec: 2026, jan: 2027, feb: 2027, mar: 2027 };
+    var MONTH_NUM = { dec: 12, jan: 1, feb: 2, mar: 3 };
+    var MONTH_NAME = { dec: "ديسمبر", jan: "يناير", feb: "فبراير", mar: "مارس" };
+    var WEEKDAYS = ["سبت", "أحد", "اتنين", "تلات", "أربع", "خميس", "جمعة"];
+    var COLOR = {
+        ps: "#3FA9A4", em: "#4FAE7F", eo: "#5B93E8", fo: "#A98BE8",
+        b1: "#E8935F", b2: "#E8935F", b3: "#E8935F", sh: "#E0708A", onc: "#C9A24A"
+    };
+    var AR = "٠١٢٣٤٥٦٧٨٩";
+    function ar(v) { return String(v).replace(/[0-9]/g, function (d) { return AR[Number(d)]; }); }
+    function pad(v) { return v.length < 2 ? "0" + v : v; }
+    function iso(d, m) { return MONTH_YEAR[m] + "-" + pad(String(MONTH_NUM[m])) + "-" + pad(d); }
+
+    var EXAMS = [
+        { id: "ps", name: "Patient Safety", iso: "2026-12-24", dateLabel: "٢٤ ديسمبر", lines: ["خلص · الامتحان عدّى"], gap: null },
+        { id: "em", name: "End Module", iso: "2027-01-12", dateLabel: "١٢ يناير",
+          lines: ["٢٠ درجة · ١٠ اند نظري + ١٠ سبوتس", "اند نظري الباطنة والأورام · سبوتس الباطنة · عملي الأورام"], gap: "قبله: ١٨ يوم" },
+        { id: "eo", name: "End OSCE", iso: "2027-01-19", dateLabel: "١٩ يناير",
+          lines: ["مجموعة A12 · التلات ١٩ يناير", "٤٢ درجة على ٦ لجان (٧ لكل لجنة) + ١٠ لونج كيز", "لجنة لكل برانش + لجنة General Examination (منهج BCS 2)"], gap: "قبله: ٦ أيام" },
+        { id: "fo", name: "Final OSCE", iso: "2027-02-08", dateLabel: "٨ فبراير", lines: ["مجموعة A12 · الاثنين ٨ فبراير"], gap: "قبله: ١٩ يوم" },
+        { id: "b1", name: "باطنة ١", iso: "2027-02-15", dateLabel: "١٥ فبراير", lines: ["٧٢ درجة · ٣ ساعات · GIT + Nephrology"], gap: "قبله: ٦ أيام" },
+        { id: "b2", name: "باطنة ٢", iso: "2027-02-21", dateLabel: "٢١ فبراير", lines: ["٤٨ درجة · ساعتين · Endocrinology + Rheumatology"], gap: "قبله: ٥ أيام" },
+        { id: "b3", name: "باطنة ٣ + PS", iso: "2027-02-27", dateLabel: "٢٧ فبراير",
+          lines: ["٥٠ درجة — باطنة ٣: ٣٦ (Hematology ٢٤ + Oncology ١٢) · PS: ١٤", "باطنة ٣ ساعة ونص + بريك ربع ساعة", "(ممنوع الخروج من اللجان) · PS نص ساعة"], gap: "قبله: ٥ أيام" },
+        { id: "sh", name: "الشرعي وسموم", iso: "2027-03-07", dateLabel: "٧ مارس", lines: ["٦٠ درجة · ساعتين ونص"], gap: "قبله: ٧ أيام" }
+    ];
+
+    function D(d, m, o) { var c = { k: "day", d: d, m: m }; if (o && o.hol) c.hol = true; if (o && o.start) c.start = true; return c; }
+    function E(id, d, m, lines) { return { k: "exam", d: d, m: m, id: id, lines: lines }; }
+    var NONE = { k: "none" };
+
+    var ROWS = [
+        [D("19", "dec"), D("20", "dec"), D("21", "dec"), D("22", "dec"), D("23", "dec"), E("ps", "24", "dec", ["Patient Safety"]), D("25", "dec")],
+        [D("26", "dec"), D("27", "dec"), D("28", "dec"), D("29", "dec"), D("30", "dec"), D("31", "dec"), D("1", "jan")],
+        [D("2", "jan"), D("3", "jan"), D("4", "jan"), E("onc", "5", "jan", ["آخر يوم أورام"]), D("6", "jan"), D("7", "jan"), D("8", "jan")],
+        [D("9", "jan"), D("10", "jan"), D("11", "jan"), E("em", "12", "jan", ["End Module"]), D("13", "jan"), D("14", "jan"), D("15", "jan")],
+        [D("16", "jan"), D("17", "jan"), D("18", "jan"), E("eo", "19", "jan", ["End OSCE"]), D("20", "jan"), D("21", "jan"), D("22", "jan")],
+        [D("23", "jan", { hol: true }), D("24", "jan", { hol: true }), D("25", "jan", { hol: true }), D("26", "jan", { hol: true }), D("27", "jan", { hol: true }), D("28", "jan", { hol: true }), D("29", "jan", { hol: true })],
+        [D("30", "jan", { hol: true }), D("31", "jan", { hol: true }), D("1", "feb", { hol: true }), D("2", "feb", { hol: true }), D("3", "feb", { hol: true }), D("4", "feb", { hol: true }), D("5", "feb")],
+        [D("6", "feb"), D("7", "feb"), E("fo", "8", "feb", ["Final OSCE"]), D("9", "feb"), D("10", "feb"), D("11", "feb"), D("12", "feb")],
+        [D("13", "feb"), D("14", "feb"), E("b1", "15", "feb", ["باطنة ١"]), D("16", "feb"), D("17", "feb"), D("18", "feb"), D("19", "feb")],
+        [D("20", "feb"), E("b2", "21", "feb", ["باطنة ٢"]), D("22", "feb"), D("23", "feb"), D("24", "feb"), D("25", "feb"), D("26", "feb")],
+        [E("b3", "27", "feb", ["باطنة ٣", "PS"]), D("28", "feb"), D("1", "mar"), D("2", "mar"), D("3", "mar"), D("4", "mar"), D("5", "mar")],
+        [D("6", "mar"), E("sh", "7", "mar", ["الشرعي"]), D("8", "mar", { hol: true }), D("9", "mar", { hol: true }), D("10", "mar", { hol: true }), D("11", "mar", { hol: true }), D("12", "mar", { hol: true })],
+        [D("13", "mar", { start: true }), NONE, NONE, NONE, NONE, NONE, NONE]
+    ];
+    var RAIL = { 0: "dec", 1: "jan", 6: "feb", 10: "mar" };
+
+    function todayISO() {
+        try {
+            var parts = new Intl.DateTimeFormat("en-GB", {
+                timeZone: "Africa/Cairo", year: "numeric", month: "2-digit", day: "2-digit"
+            }).formatToParts(new Date());
+            var get = function (t) {
+                for (var i = 0; i < parts.length; i++) { if (parts[i].type === t) return parts[i].value; }
+                return "";
+            };
+            var y = get("year"), mo = get("month"), da = get("day");
+            if (y && mo && da) return y + "-" + mo + "-" + da;
+        } catch (e) { /* fall back to device local date */ }
+        var n = new Date();
+        return n.getFullYear() + "-" + pad(String(n.getMonth() + 1)) + "-" + pad(String(n.getDate()));
+    }
+
+    function dayIndex(isoDate) {
+        var p = isoDate.split("-");
+        return Math.round(Date.UTC(Number(p[0]), Number(p[1]) - 1, Number(p[2])) / 86400000);
+    }
+    function daysBetween(from, to) { return dayIndex(to) - dayIndex(from); }
+    function weekdayOf(isoDate) {
+        var p = isoDate.split("-");
+        return WEEKDAYS[(new Date(Date.UTC(Number(p[0]), Number(p[1]) - 1, Number(p[2]))).getUTCDay() + 1) % 7];
+    }
+    function daysWord(n) {
+        if (n === 0) return "النهارده";
+        if (n === 1) return "يوم واحد";
+        if (n === 2) return "يومين";
+        if (n >= 3 && n <= 10) return ar(n) + " أيام";
+        return ar(n) + " يوم";
+    }
+    function esc(s) {
+        return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+
+
+    function renderHero(today, next, todayExam) {
+        if (!next) {
+            return '<div class="exm-hero"><div class="exm-hero-k">خلصت</div>' +
+                '<div class="exm-hero-n">كل الامتحانات خلصت</div>' +
+                '<div class="exm-hero-m">الترم التاني يبدأ ١٣ مارس</div></div>';
+        }
+        var c = COLOR[next.id];
+        var days = daysBetween(today, next.iso);
+        var out = '<div class="exm-hero" style="border-color:' + c + '88;background:linear-gradient(to left,' + c + '2E,' + c + '0F)">';
+        if (todayExam) out += '<div class="exm-hero-now" style="color:' + COLOR[todayExam.id] + '">النهارده امتحان ' + esc(todayExam.name) + "</div>";
+        out += '<div class="exm-hero-k" style="color:' + c + '">الجاي</div>';
+        out += '<div class="exm-hero-n">' + esc(next.name) + "</div>";
+        out += '<div class="exm-hero-m">' + weekdayOf(next.iso) + " " + esc(next.dateLabel) + "</div>";
+        out += '<div class="exm-cd"><span class="exm-cd-k">باقي</span><span class="exm-cd-n">' + ar(days) + '</span><span class="exm-cd-l">' + "يوم</span></div>";
+        out += "</div>";
+        return out;
+    }
+
+    function renderSummary(today) {
+        var passed = [], upcoming = [], todayExam = null, i, e;
+        for (i = 0; i < EXAMS.length; i++) {
+            e = EXAMS[i];
+            if (e.iso < today) passed.push(e);
+            else if (e.iso > today) upcoming.push(e);
+            else todayExam = e;
+        }
+        var next = upcoming.length ? upcoming[0] : null;
+        var out = '<div class="exm-sum">';
+
+        out += '<div class="exm-counts"><span>عدّى ' + ar(passed.length) + " من " + ar(EXAMS.length) +
+            '</span><span class="exm-dot" aria-hidden="true">·</span><span>فاضل ' + ar(upcoming.length) + '</span></div>';
+
+        out += '<div class="exm-split"><div class="exm-side"><div class="exm-side-k">اللي عدّى</div>';
+        if (!passed.length) out += '<div class="exm-side-empty">لسه مفيش امتحان عدّى</div>';
+        else {
+            out += '<ul class="exm-passed">';
+            for (i = 0; i < passed.length; i++) {
+                e = passed[i];
+                out += '<li><span class="exm-pill" style="border-color:' + COLOR[e.id] + '66;color:' + COLOR[e.id] + '">' + esc(e.name) +
+                    '</span><span class="exm-when">' + esc(e.dateLabel) + '</span></li>';
+            }
+            out += "</ul>";
+        }
+        out += '</div><div class="exm-side"><div class="exm-side-k">اللي فاضل</div>';
+        if (!upcoming.length) out += '<div class="exm-side-empty">مفيش امتحانات فاضلة</div>';
+        else {
+            out += '<ul class="exm-left">';
+            for (i = 0; i < upcoming.length; i++) {
+                e = upcoming[i];
+                var isNext = next && e.id === next.id;
+                out += '<li' + (isNext ? ' class="is-next"' : "") + '><span class="exm-left-n"' +
+                    (isNext ? ' style="color:' + COLOR[e.id] + '"' : "") + ">" + esc(e.name) + "</span>" +
+                    '<span class="exm-left-m">' + esc(e.dateLabel) + " · باقي " + daysWord(daysBetween(today, e.iso)) + "</span></li>";
+            }
+            out += "</ul>";
+        }
+        out += "</div></div></div>";
+        return out;
+    }
+
+    function renderMap(today) {
+        var out = "", i, j, w;
+        for (i = 0; i < WEEKDAYS.length; i++) out += '<div class="exm-wd" role="columnheader">' + WEEKDAYS[i] + "</div>";
+        out += '<div class="exm-wd exm-wd-rail" aria-hidden="true"></div>';
+
+        for (i = 0; i < ROWS.length; i++) {
+            var row = ROWS[i];
+            for (j = 0; j < row.length; j++) {
+                var c = row[j];
+                if (c.k === "none") { out += '<div class="exm-c exm-c-empty" aria-hidden="true"></div>'; continue; }
+                var date = iso(c.d, c.m);
+                var past = date < today;
+                var isToday = date === today;
+                var cls = "exm-c" + (past ? " is-past" : "") + (isToday ? " is-today" : "");
+                if (c.k === "exam") {
+                    var title = c.lines.join(" ") + " · " + ar(c.d) + " " + MONTH_NAME[c.m];
+                    out += '<div class="' + cls + ' exm-c-exam' + (past ? " is-done" : "") + '" style="background:' + COLOR[c.id] +
+                        '" title="' + esc(title) + '"><span class="exm-en">';
+                    for (w = 0; w < c.lines.length; w++) out += "<span>" + esc(c.lines[w]) + "</span>";
+                    out += '</span><span class="exm-ed">' + ar(c.d) + "</span></div>";
+                } else {
+                    var style;
+                    if (c.hol) style = "";
+                    else if (c.start) style = ' style="background:rgba(255,255,255,0.028);box-shadow:inset 0 0 0 2px rgba(127,178,224,0.85)"';
+                    else style = ' style="background:var(--exm-' + c.m + ')"';
+                    out += '<div class="' + cls + ' exm-c-day' + (c.hol ? " is-hol" : "") + '"' + style +
+                        '><span class="exm-gn">' + ar(c.d) + "</span></div>";
+                }
+            }
+            var rail = RAIL[i];
+            out += '<div class="exm-rail' + (rail ? " is-on exm-rail-" + rail : " exm-rail-none") + '">' + (rail ? MONTH_NAME[rail] : "") + "</div>";
+        }
+        return out;
+    }
+
+    function renderCards(today) {
+        var out = "", i, k;
+        for (i = 0; i < EXAMS.length; i++) {
+            var e = EXAMS[i], c = COLOR[e.id];
+            var past = e.iso < today, isToday = e.iso === today;
+            out += '<article class="exm-card' + (past ? " is-past" : "") + (isToday ? " is-today" : "") +
+                '" style="border-color:' + c + '55;background:linear-gradient(to left,' + c + '33,' + c + '11)">' +
+                '<span class="exm-tab" style="background:' + c + '" aria-hidden="true"></span>' +
+                '<div class="exm-card-top"><span class="exm-card-date" style="color:' + c + '">' + esc(e.dateLabel) + "</span>";
+            if (e.gap) out += '<span class="exm-gap" style="color:' + c + ";background:" + c + '2B;border-color:' + c + '66">' + esc(e.gap) + "</span>";
+            out += '</div><h3 class="exm-card-name">' + esc(e.name) + "</h3>";
+            for (k = 0; k < e.lines.length; k++) out += '<p class="exm-card-line">' + esc(e.lines[k]) + "</p>";
+            if (isToday) out += '<span class="exm-card-flag">النهارده</span>';
+            out += "</article>";
+        }
+        return out;
+    }
+
+    var elHero = document.getElementById("hero");
+    var elSum = document.getElementById("sum");
+    var elMap = document.getElementById("map");
+    var elCards = document.getElementById("cards");
+    var lastToday = null;
+
+    function render(force) {
+        var today = todayISO();
+        if (!force && today === lastToday) return;
+        lastToday = today;
+
+        var next = null, todayExam = null, i;
+        for (i = 0; i < EXAMS.length; i++) {
+            if (EXAMS[i].iso > today && !next) next = EXAMS[i];
+            if (EXAMS[i].iso === today) todayExam = EXAMS[i];
+        }
+        elHero.innerHTML = renderHero(today, next, todayExam);
+        elSum.innerHTML = renderSummary(today);
+        elMap.innerHTML = renderMap(today);
+        elCards.innerHTML = renderCards(today);
+    }
+
+    render(true);
+    setInterval(function () { render(false); }, 60000);
+    document.addEventListener("visibilitychange", function () { if (!document.hidden) render(false); });
+    window.addEventListener("pageshow", function () { render(false); });
+})();
+</script>
+
+<script>
+if ("serviceWorker" in navigator) {
+    window.addEventListener("load", function () {
+        navigator.serviceWorker.register("./sw.js").catch(function () {});
+    });
+}
+</script>
+</body>
+</html>
