@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f4f1e8">
+<title>جدول امتحانات الترم الأول — Internal Medicine 4th year</title>
+<style>
+  :root{
+    --bg:#f4f1e8; --cell:#eae4d6; --green:#3b5248; --green-deep:#324639;
+    --blue:#1d4973; --blue-deep:#173c60; --holiday:#d6decf; --ink:#23302b;
+    --muted:#6f7a6f; --gold:#c8952f; --gold-soft:#f3e3bd;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Noto Sans Arabic","Noto Kufi Arabic","Segoe UI",Tahoma,system-ui,-apple-system,sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:820px;margin:0 auto;padding:20px 14px 120px}
+  h1{font-size:19px;line-height:1.5;margin:0 0 4px;font-weight:800}
+  .sub{font-size:13px;color:var(--muted);margin:0 0 16px}
+  .legend{display:flex;flex-wrap:wrap;gap:10px;font-size:12px;color:var(--muted);margin:0 0 16px;align-items:center}
+  .chip{display:inline-flex;align-items:center;gap:6px}
+  .dot{width:12px;height:12px;border-radius:4px;display:inline-block}
+  .dot.exam{background:var(--green)} .dot.osce{background:var(--blue)}
+  .dot.doth{background:repeating-linear-gradient(45deg,#c9d8c2 0 3px,transparent 3px 7px),var(--holiday);border:1px solid #bccdb8}
+  .dot.a12{background:var(--gold-soft);border:2px solid var(--gold)}
+  .toggle{margin-right:auto;border:1px solid #cdc4b0;background:#fff8;border-radius:999px;padding:5px 12px;font:inherit;font-size:12px;color:var(--ink);cursor:pointer}
+  .toggle[aria-pressed="true"]{background:var(--gold-soft);border-color:var(--gold);font-weight:700}
+
+  .grid{display:grid;grid-template-columns:52px 1fr;gap:8px;direction:ltr}
+  .head{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;padding:0 6px;direction:rtl}
+  .head div{text-align:center;font-size:12.5px;font-weight:700;color:#2f4a3c;padding-bottom:6px;border-bottom:2px solid #33523f}
+  .gutter{display:flex;align-items:flex-start;justify-content:center}
+  .gutter span{font-size:12px;color:var(--muted);writing-mode:horizontal-tb;padding-top:22px;white-space:nowrap}
+  .row{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;align-items:stretch;direction:rtl}
+  .run{background:var(--cell);border-radius:14px;display:grid;gap:0;padding:6px;min-height:74px}
+  
+  .cell{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border:0;background:transparent;font:inherit;color:inherit;padding:6px 2px;border-radius:10px;cursor:pointer;min-height:62px}
+  .cell .num{font-size:18px;font-weight:600;line-height:1}
+  .cell .note{font-size:9.5px;color:#8a948a;line-height:1.2;text-align:center}
+  .cell .lbl{font-size:8.5px;font-weight:800;line-height:1;color:#5f705f;letter-spacing:.2px}
+  .cell.haslbl .num{font-size:14px;line-height:1}
+  .cell:hover,.cell:focus-visible{background:#fff5;outline:2px solid #c9bfa9;outline-offset:-2px}
+  .cell.blank{cursor:default;background:transparent}
+  .cell.blank:hover{background:transparent;outline:0}
+
+  .card{background:var(--green);color:#fff;border-radius:14px;border:0;font:inherit;padding:6px 3px;min-height:74px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;cursor:pointer;box-shadow:0 1px 0 #0001}
+  .card .t{font-size:10px;font-weight:800;line-height:1.2;text-align:center;word-break:keep-all;overflow-wrap:normal}
+  .card .d{font-size:11px;opacity:.9}
+  .card:hover,.card:focus-visible{background:var(--green-deep);outline:2px solid #2a3d31;outline-offset:2px}
+
+  .bar{background:var(--blue);color:#fff;border-radius:14px;padding:8px 6px 6px;display:flex;flex-direction:column;gap:6px;min-height:74px}
+  .bar .bt{font-size:13px;font-weight:800;text-align:center}
+  .bar .bs{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+  .bcell{border:0;background:transparent;color:#fff;font:inherit;border-radius:9px;padding:4px 2px;display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer}
+  .bcell .b{font-size:9.5px;font-weight:700;direction:ltr;letter-spacing:-.2px}
+  .bcell .d{font-size:10px;opacity:.9}
+  .bcell:hover,.bcell:focus-visible{background:#ffffff22;outline:1px solid #ffffff66}
+
+  .hol{background:
+      repeating-linear-gradient(45deg,#c9d8c2 0 6px,transparent 6px 14px),
+      var(--holiday);
+      border-radius:14px;border:0;font:inherit;color:#3f5647;min-height:74px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;cursor:pointer}
+  .hol .num{font-size:18px;font-weight:600}
+  .hol .lbl{font-size:8.5px;font-weight:800;line-height:1;color:#5f705f}
+  .hol:hover,.hol:focus-visible{outline:2px solid #a9bda3;outline-offset:-2px}
+
+  .is-a12{position:relative;box-shadow:0 0 0 3px var(--gold)}
+  .is-a12::after{content:"A12";position:absolute;top:-9px;left:6px;background:var(--gold);color:#241a05;font-size:9.5px;font-weight:800;padding:1px 6px;border-radius:999px}
+  .bcell.is-a12::after{display:none}
+  .bcell.is-a12{box-shadow:inset 0 0 0 2px var(--gold)}
+  .a12tag{font-size:8px;font-weight:800;background:var(--gold);color:#241a05;border-radius:999px;padding:0 4px;margin-top:1px}
+  .dimmed{opacity:.32;filter:saturate(.5)}
+
+  .sheet{position:fixed;inset:auto 0 0 0;background:#fffdf7;border-top:2px solid #e2d9c6;border-radius:18px 18px 0 0;padding:16px 16px 22px;box-shadow:0 -8px 30px #0002;transform:translateY(110%);transition:transform .22s ease;max-height:70vh;overflow:auto}
+  .sheet.open{transform:translateY(0)}
+  .sheet h2{margin:0 0 6px;font-size:17px}
+  .sheet .date{font-size:13px;color:var(--muted);margin:0 0 10px}
+  .sheet .what{font-size:15px;font-weight:700;margin:0 0 6px}
+  .sheet .meta{font-size:13px;color:#4a554a;margin:0 0 4px}
+  .sheet .badge{display:inline-block;background:var(--gold-soft);border:1px solid var(--gold);color:#4a3608;font-size:12px;font-weight:800;border-radius:999px;padding:2px 10px;margin-top:8px}
+  .sheet .close{position:absolute;top:12px;left:14px;border:0;background:#eee7d8;border-radius:999px;width:30px;height:30px;font-size:16px;cursor:pointer}
+  .foot{font-size:11.5px;color:#8a948a;margin-top:18px;line-height:1.7}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>جدول امتحانات الترم الأول</h1>
+  <p class="sub">Internal Medicine — السنة الرابعة · ديسمبر ٢٠٢٦ – مارس ٢٠٢٧</p>
+  <div class="legend">
+    <span class="chip"><span class="dot exam"></span>امتحان</span>
+    <span class="chip"><span class="dot osce"></span>OSCE (٤ أيام)</span>
+    <span class="chip"><span class="dot doth"></span>إجازة</span>
+    <span class="chip"><span class="dot a12"></span>دفعتك A12</span>
+    <button class="toggle" id="a12only" aria-pressed="false">اعرض أيام A12 بس</button>
+  </div>
+
+  <div class="grid">
+    <div></div>
+    <div class="head" id="head"></div>
+    <div id="body" style="display:contents"></div>
+  </div>
+
+  <p class="foot">اضغط على أي يوم تشوف تفاصيله. الأيام اللي عليها إطار دهبي هي أيام دفعتك.<br>كل تاريخ في الجدول اتطابق مع تقويم ٢٠٢٧ الفعلي، ويوم الأسبوع مكتوب في عموده.</p>
+</div>
+
+<div class="sheet" id="sheet" role="dialog" aria-modal="false" aria-labelledby="sh-title">
+  <button class="close" id="sh-close" aria-label="إغلاق">✕</button>
+  <h2 id="sh-title">—</h2>
+  <p class="date" id="sh-date"></p>
+  <p class="what" id="sh-what"></p>
+  <p class="meta" id="sh-meta"></p>
+  <div id="sh-badge"></div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---------- data: every week row, in column order جمعة → سبت ---------- */
+  var W = [
+    [ {iso:"2026-12-25"}, {iso:"2026-12-24", type:"exam", title:"Patient Safety"}, null, null, null, null, null ],
+    [ {iso:"2027-01-01"}, {iso:"2026-12-31"}, {iso:"2026-12-30"}, {iso:"2026-12-29", note:"آخر راوند"}, {iso:"2026-12-28"}, {iso:"2026-12-27"}, {iso:"2026-12-26"} ],
+    [ {iso:"2027-01-08"}, {iso:"2027-01-07"}, {iso:"2027-01-06"}, {iso:"2027-01-05"}, {iso:"2027-01-04"}, {iso:"2027-01-03"}, {iso:"2027-01-02"} ],
+    [ {iso:"2027-01-15"}, {iso:"2027-01-14"}, {iso:"2027-01-13"}, {iso:"2027-01-12", type:"exam", title:"End Module"}, {iso:"2027-01-11"}, {iso:"2027-01-10"}, {iso:"2027-01-09"} ],
+    [ {iso:"2027-01-22"}, {iso:"2027-01-21"}, {iso:"2027-01-20", type:"osce", exam:"End OSCE", batch:"A1:A6"}, {iso:"2027-01-19", type:"osce", exam:"End OSCE", batch:"A7:A12"}, {iso:"2027-01-18", type:"osce", exam:"End OSCE", batch:"B1:B6"}, {iso:"2027-01-17", type:"osce", exam:"End OSCE", batch:"B7:B12"}, {iso:"2027-01-16"} ],
+    [ {iso:"2027-01-29"}, {iso:"2027-01-28"}, {iso:"2027-01-27"}, {iso:"2027-01-26"}, {iso:"2027-01-25"}, {iso:"2027-01-24"}, {iso:"2027-01-23"} ],
+    [ {iso:"2027-02-05"}, {iso:"2027-02-04"}, {iso:"2027-02-03"}, {iso:"2027-02-02"}, {iso:"2027-02-01"}, {iso:"2027-01-31"}, {iso:"2027-01-30"} ],
+    [ {iso:"2027-02-12"}, {iso:"2027-02-11"}, {iso:"2027-02-10"}, {iso:"2027-02-09", type:"osce", exam:"Final OSCE", batch:"A1:A6"}, {iso:"2027-02-08", type:"osce", exam:"Final OSCE", batch:"A7:A12"}, {iso:"2027-02-07", type:"osce", exam:"Final OSCE", batch:"B1:B6"}, {iso:"2027-02-06", type:"osce", exam:"Final OSCE", batch:"B7:B12"} ],
+    [ {iso:"2027-02-19"}, {iso:"2027-02-18"}, {iso:"2027-02-17"}, {iso:"2027-02-16"}, {iso:"2027-02-15", type:"exam", title:"باطنة 1"}, {iso:"2027-02-14"}, {iso:"2027-02-13"} ],
+    [ {iso:"2027-02-26"}, {iso:"2027-02-25"}, {iso:"2027-02-24"}, {iso:"2027-02-23"}, {iso:"2027-02-22"}, {iso:"2027-02-21", type:"exam", title:"باطنة 2"}, {iso:"2027-02-20"} ],
+    [ {iso:"2027-03-05"}, {iso:"2027-03-04"}, {iso:"2027-03-03"}, {iso:"2027-03-02"}, {iso:"2027-03-01"}, {iso:"2027-02-28"}, {iso:"2027-02-27", type:"exam", title:"باطنة 3 PS+"} ],
+    [ {iso:"2027-03-12", type:"holiday"}, {iso:"2027-03-11", type:"holiday"}, {iso:"2027-03-10", type:"holiday"}, {iso:"2027-03-09", type:"holiday"}, {iso:"2027-03-08", type:"holiday"}, {iso:"2027-03-07", type:"exam", title:"الشرعي"}, {iso:"2027-03-06"} ]
+  ];
+
+  var MONTH_LABEL = { "2026-12":"ديسمبر", "2027-01":"يناير", "2027-02":"فبراير", "2027-03":"مارس" };
+  var GUTTER_AT  = { 0:"ديسمبر", 1:"يناير", 6:"فبراير", 10:"مارس" };
+  var WEEKDAYS = ["الأحد","الاتنين","التلات","الأربع","الخميس","الجمعة","السبت"];
+  var MONTHS = ["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
+  var HEAD = ["جمعة","خميس","أربع","تلات","اتنين","أحد","سبت"];
+
+  function parse(iso){ var p = iso.split("-"); return new Date(Date.UTC(+p[0], +p[1]-1, +p[2])); }
+  function dayNum(iso){ return +iso.split("-")[2]; }
+  function monthKey(iso){ return iso.slice(0,7); }
+  function todayUTC(){ var d = new Date(); return new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate())); }
+  function daysBetween(a,b){ return Math.round((b-a)/86400000); }
+
+  var head = document.getElementById("head");
+  HEAD.forEach(function(h){ var d=document.createElement("div"); d.textContent=h; head.appendChild(d); });
+
+  var body = document.getElementById("body");
+
+  W.forEach(function(week, wi){
+    /* gutter cell */
+    var g = document.createElement("div");
+    g.className = "gutter";
+    if (GUTTER_AT[wi]) { var s=document.createElement("span"); s.textContent=GUTTER_AT[wi]; g.appendChild(s); }
+    body.appendChild(g);
+
+    /* week row */
+    var row = document.createElement("div");
+    row.className = "row";
+    body.appendChild(row);
+
+    /* group consecutive entries into segments */
+    var segs = [], i = 0;
+    while (i < 7) {
+      var e = week[i];
+      if (e && e.type === "osce") {
+        var j = i; var items = [];
+        while (j < 7 && week[j] && week[j].type === "osce") { items.push(week[j]); j++; }
+        segs.push({kind:"bar", span:items.length, items:items});
+        i = j;
+      } else if (e && (e.type === "exam" || e.type === "holiday")) {
+        segs.push({kind:e.type, span:1, items:[e]});
+        i++;
+      } else {
+        var k = i, run = [];
+        var mk = e ? monthKey(e.iso) : null;
+        while (k < 7) {
+          var x = week[k];
+          if (x && (x.type === "exam" || x.type === "holiday" || x.type === "osce")) break;
+          if (x && mk && monthKey(x.iso) !== mk) break;
+          if (x && !mk) mk = monthKey(x.iso);
+          run.push(x); k++;
+        }
+        segs.push({kind:"run", span:run.length, items:run});
+        i = k;
+      }
+    }
+
+    segs.forEach(function(seg){
+      var el;
+      if (seg.kind === "bar") {
+        el = document.createElement("div");
+        el.className = "bar";
+        el.style.gridColumn = "span " + seg.span;
+        var t = document.createElement("div");
+        t.className = "bt";
+        t.textContent = seg.items[0].exam;
+        el.appendChild(t);
+        var bs = document.createElement("div");
+        bs.className = "bs";
+        seg.items.forEach(function(it){
+          var b = document.createElement("button");
+          b.className = "bcell" + (it.batch === "A7:A12" ? " is-a12" : "");
+          b.dataset.iso = it.iso;
+          b.setAttribute("aria-label", it.exam + " · دفعة " + it.batch + " · " + it.iso);
+          b.innerHTML = '<span class="b">' + it.batch + '</span><span class="d">' + dayNum(it.iso) + '</span>' + (it.batch === 'A7:A12' ? '<span class="a12tag">A12</span>' : '');
+          bs.appendChild(b);
+        });
+        el.appendChild(bs);
+        row.appendChild(el);
+      } else if (seg.kind === "exam") {
+        var it = seg.items[0];
+        el = document.createElement("button");
+        el.className = "card";
+        el.dataset.iso = it.iso;
+        el.setAttribute("aria-label", it.title + " · " + it.iso);
+        el.innerHTML = '<span class="t">' + it.title + '</span><span class="d">' + dayNum(it.iso) + '</span>';
+        row.appendChild(el);
+      } else if (seg.kind === "holiday") {
+        var h2 = seg.items[0];
+        el = document.createElement("button");
+        el.className = "hol";
+        el.dataset.iso = h2.iso;
+        el.setAttribute("aria-label", "إجازة · " + h2.iso);
+        var isLbl = (h2.iso === "2027-03-08");
+        if (isLbl) el.classList.add("haslbl");
+        el.innerHTML = '<span class="num">' + dayNum(h2.iso) + '</span>' + (isLbl ? '<span class="lbl">إجازة</span>' : '');
+        row.appendChild(el);
+      } else {
+        el = document.createElement("div");
+        el.className = "run" + (seg.items.every(function(x){ return !x; }) ? " empty" : "");
+        el.style.gridColumn = "span " + seg.span;
+        el.style.gridTemplateColumns = "repeat(" + seg.span + ",1fr)";
+        seg.items.forEach(function(it){
+          if (!it) { var ph = document.createElement("div"); ph.className = "cell blank"; el.appendChild(ph); return; }
+          var c = document.createElement("button");
+          c.className = "cell";
+          c.dataset.iso = it.iso;
+          c.setAttribute("aria-label", it.iso);
+          c.innerHTML = '<span class="num">' + dayNum(it.iso) + '</span>' + (it.note ? '<span class="note">' + it.note + '</span>' : '');
+          el.appendChild(c);
+        });
+        row.appendChild(el);
+      }
+    });
+  });
+
+  /* ---------- details sheet ---------- */
+  var sheet = document.getElementById("sheet");
+  var shT = document.getElementById("sh-title");
+  var shD = document.getElementById("sh-date");
+  var shW = document.getElementById("sh-what");
+  var shM = document.getElementById("sh-meta");
+  var shB = document.getElementById("sh-badge");
+
+  function findEntry(iso){
+    for (var w=0; w<W.length; w++) for (var c=0; c<7; c++) {
+      var e = W[w][c];
+      if (e && e.iso === iso) return {e:e, col:c};
+    }
+    return null;
+  }
+
+  function openSheet(iso){
+    var hit = findEntry(iso);
+    var e = hit ? hit.e : {iso:iso};
+    var dt = parse(iso);
+    var wd = WEEKDAYS[dt.getUTCDay()];
+    var pretty = wd + " " + dt.getUTCDate() + " " + MONTHS[dt.getUTCMonth()] + " " + dt.getUTCFullYear();
+    shT.textContent = pretty;
+    shD.textContent = "العمود في الجدول: " + HEAD[hit ? hit.col : 0];
+
+    var what = "يوم عادي — مفيش امتحان";
+    if (e.type === "exam") what = "امتحان: " + e.title;
+    else if (e.type === "osce") what = e.exam + " — دفعة " + e.batch;
+    else if (e.type === "holiday") what = "إجازة";
+    shW.textContent = what;
+
+    var diff = daysBetween(todayUTC(), dt);
+    var when = diff > 0 ? ("باقي " + diff + " يوم") : (diff === 0 ? "النهاردة" : ("عدّى من " + Math.abs(diff) + " يوم"));
+    var meta = when;
+    if (e.note) meta += " · " + e.note;
+    if (e.batch) meta += " · الامتحان على ٤ أيام، وكل دفعة ليها يومها";
+    shM.textContent = meta;
+
+    shB.innerHTML = e.batch === "A7:A12" ? '<span class="badge">دي دفعتك — A12</span>' : "";
+    sheet.classList.add("open");
+  }
+
+  document.addEventListener("click", function(ev){
+    var t = ev.target.closest("[data-iso]");
+    if (t) { openSheet(t.dataset.iso); return; }
+  });
+  document.getElementById("sh-close").addEventListener("click", function(){ sheet.classList.remove("open"); });
+  document.addEventListener("keydown", function(ev){ if (ev.key === "Escape") sheet.classList.remove("open"); });
+
+  /* A12-only toggle */
+  var btn = document.getElementById("a12only");
+  btn.addEventListener("click", function(){
+    var on = btn.getAttribute("aria-pressed") === "true";
+    btn.setAttribute("aria-pressed", String(!on));
+    document.querySelectorAll("[data-iso]").forEach(function(el){
+      var hit = findEntry(el.dataset.iso);
+      var isA12 = hit && hit.e.batch === "A7:A12";
+      el.classList.toggle("dimmed", !on && !isA12);
+    });
+  });
+})();
+</script>
+</body>
+</html>
