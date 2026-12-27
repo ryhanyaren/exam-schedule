@@ -3,151 +3,179 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#f7f3ea">
+<meta name="theme-color" content="#0C161D">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="apple-touch-icon" href="./icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="الامتحانات">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="color-scheme" content="dark">
 <meta name="description" content="جدول امتحانات الترم الأول — Internal Medicine السنة الرابعة، ديسمبر ٢٠٢٦ – مارس ٢٠٢٧">
 <title>جدول امتحانات الترم الأول — Internal Medicine</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 <style>
 :root{
-  --paper:#f7f3ea;
-  --ink:#1a1a1a;
-  --rule:rgba(26,26,26,.20);
-  --rule-strong:rgba(26,26,26,.55);
-  --accent:#8f2f22;
-  --accent-tint:rgba(143,47,34,.10);
-  --ink-tint:rgba(26,26,26,.07);
+  color-scheme:dark;
+  --bg:#0C161D;
+  --ink:#E9F1F6;
+  --ink-2:#B9C9D3;
+  --ink-3:#8FA6B4;
+  --ink-4:#7D93A1;
+  --teal:#7FD0B8;
+  --gold:#E2C27E;
+  --line:rgba(255,255,255,.10);
+  --exm-dec:rgba(196,138,54,.15);
+  --exm-jan:rgba(72,124,196,.17);
+  --exm-feb:rgba(70,150,105,.16);
+  --exm-mar:rgba(196,84,112,.17);
+  --font:"Noto Sans Arabic","Noto Kufi Arabic","Segoe UI",Tahoma,system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
 }
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{
-  margin:0;background:var(--paper);color:var(--ink);
-  font-family:"Amiri","Noto Naskh Arabic",Georgia,serif;
-  font-size:15px;line-height:1.6;
-  -webkit-font-smoothing:antialiased;
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:var(--font);
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
 }
-main{max-width:760px;margin:0 auto;padding:26px 18px 40px}
+.wrap{max-width:760px;margin:0 auto;padding:18px 14px 34px}
 
-/* ---------- masthead ---------- */
-.kicker{font-size:12px;margin:0;color:#5b554b;letter-spacing:.02em}
-h1{font-size:30px;line-height:1.25;font-weight:700;margin:6px 0 4px;letter-spacing:-.01em}
-.dateline{font-size:12.5px;color:#5b554b;margin:0 0 14px}
-.masthead{border-top:2.5px solid var(--ink);padding-top:10px}
-.masthead::after{content:"";display:block;border-bottom:1px solid var(--rule-strong);margin-top:12px}
+/* masthead */
+.exm-mast{border-bottom:1px solid var(--line);padding-bottom:12px;margin:0 0 16px}
+.exm-kicker{font-size:12px;font-weight:700;color:var(--teal);margin:0;letter-spacing:.01em}
+.exm-h1{font-size:22px;line-height:1.45;font-weight:800;margin:4px 0 4px;letter-spacing:-.2px}
+.exm-date{font-size:12.5px;color:var(--ink-3);margin:0}
 
-/* ---------- countdown ---------- */
-.next{padding:12px 0 14px;border-bottom:1px solid var(--rule)}
-.next-k{font-size:11.5px;color:var(--accent);margin:0 0 2px}
-.next-main{font-size:19px;margin:0;font-weight:700}
-.next-main .n{font-variant-numeric:tabular-nums}
-.next-sub{font-size:12.5px;color:#5b554b;margin:3px 0 0}
-
-/* ---------- table ---------- */
-.tblwrap{margin:16px 0 0}
-table{width:100%;border-collapse:collapse;table-layout:fixed}
-th,td{border:1px solid var(--rule);text-align:center;vertical-align:middle;padding:0}
-thead th{
-  font-size:11.5px;font-weight:400;color:#4a453c;
-  padding:6px 0;border-top:0;border-left:0;border-right:0;
-  border-bottom:1.5px solid var(--rule-strong);
+/* countdown hero */
+.exm-hero{border:1px solid rgba(255,255,255,.14);border-radius:20px;padding:15px 17px 17px;margin:0 0 16px}
+.exm-hero-now{font-size:12.5px;font-weight:700;margin-bottom:4px}
+.exm-hero-k{font-size:12px;font-weight:700}
+.exm-hero-n{font-size:22px;font-weight:800;line-height:1.35;color:#F6FBFD;margin-top:3px}
+.exm-hero-m{font-size:12.5px;line-height:1.65;color:#A8BDC9;margin-top:2px}
+.exm-cd{margin-top:12px;display:flex;flex-direction:column;gap:3px}
+.exm-cd-row{display:flex;align-items:baseline;gap:9px}
+.exm-cd-sub{display:flex;align-items:baseline;gap:14px;margin-top:2px}
+.exm-cd-u{display:inline-flex;align-items:baseline;gap:5px}
+.exm-cd-k{font-size:12.5px;font-weight:600;color:#8FA6B4}
+.exm-cd-n{font-size:54px;font-weight:800;line-height:0.95;color:#F4FAFD;font-variant-numeric:tabular-nums}
+.exm-cd-n2{font-size:25px;font-weight:800;line-height:1;color:#DCE9F1;font-variant-numeric:tabular-nums}
+.exm-cd-l{font-size:15px;font-weight:700;color:#C6D6E0}
+.exm-cd-l2{font-size:12.5px;font-weight:700;color:#9FB4C1}
+.exm-hero-det{margin-top:13px;padding-top:11px;border-top:1px solid var(--line)}
+.exm-hero-line{font-size:12.5px;line-height:1.7;color:#B9C9D3;margin:0}
+.exm-hero-line + .exm-hero-line{margin-top:3px}
+@media (max-width:380px){
+  .exm-cd-n{font-size:46px}
+  .exm-cd-n2{font-size:22px}
+  .exm-hero-n{font-size:20px}
 }
-thead th:first-child{border-bottom:1.5px solid var(--rule-strong)}
-th.gutter,td.gutter{border:0;width:44px;font-size:11px;color:#6d675c;letter-spacing:.04em}
-td.day{height:44px;cursor:pointer;position:relative}
-td.day .num{font-size:16px;font-variant-numeric:tabular-nums;display:block;line-height:1.1}
-td.day .code{display:block;font-size:8px;line-height:1.3;letter-spacing:.03em;color:var(--accent);margin-top:1px}
-td.blank{cursor:default;background:transparent}
-td.exam{background:var(--accent-tint)}
-td.exam .num{font-weight:700}
-td.holiday{background:repeating-linear-gradient(45deg,transparent 0 5px,rgba(26,26,26,.10) 5px 6px)}
-td.a12{background:var(--ink);color:var(--paper)}
-td.a12 .code{color:#e6ddcb}
-td.sel{outline:2px solid var(--ink);outline-offset:-3px}
-td.dim{opacity:.28}
-.legend{font-size:11.5px;color:#5b554b;margin:9px 0 0;display:flex;gap:14px;flex-wrap:wrap;align-items:center}
-.toggle{display:block;margin:7px 0 0}
-.legend i{display:inline-block;width:10px;height:10px;margin-left:5px;vertical-align:-1px;border:1px solid var(--rule-strong)}
-.legend .l-exam{background:var(--accent-tint);border-color:rgba(143,47,34,.45)}
-.legend .l-a12{background:var(--ink)}
-.legend .l-hol{background:repeating-linear-gradient(45deg,transparent 0 3px,rgba(26,26,26,.35) 3px 4px)}
-.hint{font-size:11.5px;color:#6d675c;margin:8px 0 0}
-.toggle{background:none;border:0;font:inherit;font-size:11.5px;color:var(--ink);text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:0}
-.toggle[aria-pressed="true"]{color:var(--accent);font-weight:700}
 
-/* ---------- day detail ---------- */
-.detail{margin:18px 0 0;border-top:1px solid var(--rule-strong);border-bottom:1px solid var(--rule);padding:12px 0 14px}
-.detail[hidden]{display:none}
-.detail h2{font-size:17px;margin:0 0 2px;font-weight:700}
-.detail .d-sub{font-size:12px;color:#5b554b;margin:0 0 8px}
-.detail ul{margin:0;padding:0 0 0 0;list-style:none}
-.detail li{font-size:13.5px;line-height:1.7;padding:5px 0;border-top:1px solid var(--rule)}
-.detail li:first-child{border-top:0}
-.detail .none{font-size:13.5px;color:#5b554b}
+/* calendar table */
+.tblwrap{margin:0}
+table{width:100%;border-collapse:separate;border-spacing:3px;table-layout:fixed}
+thead th{font-size:11px;font-weight:600;color:var(--ink-3);padding:0 0 6px;text-align:center}
+tbody td{height:46px;border-radius:9px;text-align:center;vertical-align:middle;position:relative;padding:0;font-size:15px;font-weight:600;line-height:1.05}
+td.blank{background:transparent}
+td.day{background:rgba(255,255,255,.04);cursor:pointer}
+td.m-dec{background:var(--exm-dec)}
+td.m-jan{background:var(--exm-jan)}
+td.m-feb{background:var(--exm-feb)}
+td.m-mar{background:var(--exm-mar)}
+td .num{display:block;font-variant-numeric:tabular-nums}
+td .code{display:block;font-size:8.5px;font-weight:700;line-height:1.25;margin-top:1px;letter-spacing:.01em;opacity:.9}
+td.exam{color:#08131A}
+td.exam .code{opacity:.75}
+td.exam .num{font-weight:800}
+td.osce{font-size:12px}
+td.a12{box-shadow:inset 0 0 0 2px var(--teal)}
+td.holiday{background:repeating-linear-gradient(-45deg,rgba(122,190,158,.16) 0 5px,rgba(122,190,158,.05) 5px 10px);border:1px solid rgba(122,190,158,.22)}
+td.holiday .num{color:#CFE9DA}
+td.past{opacity:.45}
+td.past:not(.exam):not(.osce) .num{text-decoration:line-through;text-decoration-thickness:2px;text-decoration-color:rgba(160,180,195,.6)}
+td.today{box-shadow:inset 0 0 0 2px var(--teal)}
+td.sel{outline:2px solid var(--ink);outline-offset:-2px}
+td.dim{opacity:.18}
+th.gutter,td.gutter{width:44px;background:transparent;border:0;font-size:11px;font-weight:600;color:#6D8291;letter-spacing:.02em}
+td.gutter{border-radius:0}
 
-/* ---------- key + lectures ---------- */
-h3{font-size:12px;font-weight:700;margin:22px 0 6px;color:#4a453c;letter-spacing:.02em}
-.key{margin:0;padding:0;list-style:none}
-.key li{display:flex;justify-content:space-between;gap:10px;font-size:13px;padding:5px 0;border-top:1px solid var(--rule)}
-.key li:first-child{border-top:0}
-.key .k-n{font-weight:700}
-.key .k-d{color:#5b554b;font-size:12px;white-space:nowrap}
-.key .is-next .k-n{color:var(--accent)}
-footer{margin-top:26px;border-top:1px solid var(--rule-strong);padding-top:10px;font-size:11.5px;line-height:1.8;color:#5b554b}
-footer a{color:var(--ink)}
+/* legend + controls */
+.exm-legend{display:flex;flex-wrap:wrap;gap:14px;font-size:12px;color:#9CB1BF;margin:14px 0 0}
+.exm-legend span{display:inline-flex;align-items:center;gap:5px}
+.exm-legend i{width:10px;height:10px;border-radius:3px;display:inline-block}
+.sw-exam{background:#E8935F}
+.sw-a12{background:rgba(127,208,184,.30);box-shadow:inset 0 0 0 2px #7FD0B8}
+.sw-hol{background:repeating-linear-gradient(-45deg,rgba(122,190,158,.35) 0 3px,rgba(122,190,158,.10) 3px 6px)}
+.exm-hint{font-size:12px;line-height:1.7;color:var(--ink-4);margin:10px 0 0}
+.exm-toggle{background:none;border:0;font:inherit;font-size:12.5px;color:var(--teal);text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:0;margin:6px 0 0}
+.exm-toggle[aria-pressed="true"]{color:var(--gold);font-weight:700}
+
+/* day detail */
+.exm-detail{margin:18px 0 0;border:1px solid var(--line);border-radius:14px;padding:12px 14px 14px}
+.exm-detail[hidden]{display:none}
+.exm-detail h2{font-size:17px;font-weight:800;margin:0 0 2px;line-height:1.5}
+.exm-detail .d-sub{font-size:12px;color:var(--ink-3);margin:0 0 8px;line-height:1.6}
+.exm-detail ul{list-style:none;margin:0;padding:0}
+.exm-detail li{font-size:13.5px;line-height:1.7;padding:5px 0;border-top:1px solid rgba(255,255,255,.07);color:var(--ink-2)}
+.exm-detail li:first-child{border-top:0}
+.exm-detail .none{color:var(--ink-4)}
+
+/* key + lectures */
+.exm-h2{font-size:15px;font-weight:700;color:var(--ink);margin:24px 0 8px}
+.exm-key{list-style:none;margin:0;padding:0}
+.exm-key li{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:13px;padding:6px 0;border-top:1px solid rgba(255,255,255,.07)}
+.exm-key li:first-child{border-top:0}
+.exm-key .k-n{font-weight:700}
+.exm-key .k-d{color:var(--ink-3);font-size:12px;white-space:nowrap}
+.exm-key li.is-next .k-d{color:var(--teal)}
+#lect{border:1px solid rgba(255,255,255,.09);background:rgba(255,255,255,.022);border-radius:14px;padding:6px 14px}
+#lect li.is-last{background:rgba(201,162,74,.12);border-radius:8px;padding:6px 8px;margin:0 -8px}
+#lect li.is-last .k-n{color:var(--gold)}
+#lect li.is-last .k-d{color:#D6C39A}
+
+/* footer */
+.exm-close{margin:28px 0 0;border-top:1px solid rgba(255,255,255,.08);padding-top:14px;font-size:12px;line-height:1.8;color:var(--ink-4)}
+.exm-close p{margin:0 0 4px}
+.exm-close a{color:var(--teal)}
 </style>
 </head>
 <body>
-<main>
-  <header class="masthead">
-    <p class="kicker">Internal Medicine · السنة الرابعة</p>
-    <h1>جدول امتحانات الترم الأول</h1>
-    <p class="dateline">ديسمبر ٢٠٢٦ — مارس ٢٠٢٧</p>
+<div class="wrap">
+  <header class="exm-mast">
+    <p class="exm-kicker">Internal Medicine · السنة الرابعة</p>
+    <h1 class="exm-h1">جدول امتحانات الترم الأول</h1>
+    <p class="exm-date">ديسمبر ٢٠٢٦ — مارس ٢٠٢٧</p>
   </header>
 
-  <section class="next" aria-live="polite">
-    <p class="next-k">الامتحان الجاي</p>
-    <p class="next-main" id="nxMain">—</p>
-    <p class="next-sub" id="nxSub"></p>
-  </section>
+  <div id="hero" aria-live="polite"></div>
+  <div id="lecwrap"></div>
 
   <section class="tblwrap">
     <table aria-label="جدول أيام الامتحانات">
       <thead><tr id="head"></tr></thead>
       <tbody id="body"></tbody>
     </table>
-    <div class="legend">
-      <span><i class="l-exam"></i>امتحان</span>
-      <span><i class="l-a12"></i>يوم دفعتك A12</span>
-      <span><i class="l-hol"></i>إجازة</span>
+    <div class="exm-legend">
+      <span><i class="sw-exam"></i>امتحان</span>
+      <span><i class="sw-a12"></i>يوم دفعتك A12</span>
+      <span><i class="sw-hol"></i>إجازة</span>
     </div>
-    <p class="hint">اضغط على أي يوم تشوف تفاصيله.</p>
-    <button class="toggle" id="a12only" aria-pressed="false">أيام A12 بس</button>
+    <p class="exm-hint">اضغط على أي يوم تشوف تفاصيله.</p>
+    <button class="exm-toggle" id="a12only" aria-pressed="false">أيام A12 بس</button>
   </section>
 
-  <section class="detail" id="detail" hidden>
+  <section class="exm-detail" id="detail" hidden>
     <h2 id="d-title">—</h2>
     <p class="d-sub" id="d-sub"></p>
     <ul id="d-list"></ul>
   </section>
 
-  <h3>الامتحانات</h3>
-  <ul class="key" id="key"></ul>
+  <h2 class="exm-h2">الامتحانات</h2>
+  <ul class="exm-key" id="key"></ul>
 
-  <h3 id="lectTitle" hidden>محاضرات أورام</h3>
-  <ul class="key" id="lect" hidden></ul>
-
-  <footer>
+  <footer class="exm-close">
     <p>كل تاريخ في الجدول اتطابق مع تقويم ٢٠٢٧ الفعلي، ويوم الأسبوع في رأس العمود.</p>
     <p><a href="./2027/">النسخة المصوّرة من الجدول (زي الصورة)</a></p>
   </footer>
-</main>
-
+</div>
 <script>
 (function(){
 "use strict";
@@ -170,6 +198,7 @@ footer a{color:var(--ink)}
   var MONTHS = ["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
   var HEAD = ["جمعة","خميس","أربع","تلات","اتنين","أحد","سبت"];
   var GUTTER_AT = {0:"ديسمبر",1:"يناير",6:"فبراير",10:"مارس"};
+  var MCLS = {12:"m-dec",1:"m-jan",2:"m-feb",3:"m-mar"};
 
   var CODE = {"Patient Safety":"PS","End Module":"EM","باطنة 1":"ب1","باطنة 2":"ب2","باطنة 3 PS+":"ب3","الشرعي":"شرعي"};
   var SHORT = {"Patient Safety":"Patient Safety","End Module":"End Module","باطنة 1":"باطنة ١","باطنة 2":"باطنة ٢","باطنة 3 PS+":"باطنة ٣ + PS","الشرعي":"الشرعي وسموم"};
@@ -193,151 +222,226 @@ footer a{color:var(--ink)}
 
   var ARD = "٠١٢٣٤٥٦٧٨٩";
   function ar(x){ return String(x).replace(/[0-9]/g, function(d){ return ARD[+d]; }); }
-  function targetLocal(iso){ var p=iso.split("-"); return new Date(+p[0], +p[1]-1, +p[2], 0, 0, 0, 0); }
+  function pad(v){ v=String(v); return v.length<2 ? "0"+v : v; }
+  function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
   function parse(iso){ var p=iso.split("-"); return new Date(Date.UTC(+p[0],+p[1]-1,+p[2])); }
+  function dayNum(iso){ return +iso.split("-")[2]; }
+  function monthNum(iso){ return +iso.split("-")[1]; }
   function todayUTC(){ var d=new Date(); return new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())); }
   function daysBetween(a,b){ return Math.round((b-a)/86400000); }
-  function dayNum(iso){ return +iso.split("-")[2]; }
   function pretty(iso){ var d=parse(iso); return WEEKDAYS[d.getUTCDay()]+" "+ar(d.getUTCDate())+" "+MONTHS[d.getUTCMonth()]+" "+ar(d.getUTCFullYear()); }
   function shortDate(iso){ var d=parse(iso); return ar(d.getUTCDate())+" "+MONTHS[d.getUTCMonth()]; }
 
+  /* exam colour, old palette */
+  function ecolor(it){
+    if (it.type === "osce") return it.exam === "Final OSCE" ? "#A98BE8" : "#5B93E8";
+    var t = it.title || "";
+    if (t === "Patient Safety") return "#3FA9A4";
+    if (t === "End Module") return "#4FAE7F";
+    if (t === "الشرعي") return "#E0708A";
+    return "#E8935F";
+  }
+  function ename(it){ return it.type === "osce" ? it.exam : (SHORT[it.title] || it.title); }
+
+  /* Cairo-aware midnight for a date */
+  function cairoOffsetMs(utcMs){
+    var parts = new Intl.DateTimeFormat("en-GB",{timeZone:"Africa/Cairo",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:false}).formatToParts(new Date(utcMs));
+    var g={},i; for(i=0;i<parts.length;i++) g[parts[i].type]=parts[i].value;
+    var asUTC = Date.UTC(+g.year, +g.month-1, +g.day, (+g.hour)%24, +g.minute, +g.second);
+    return asUTC - Math.floor(utcMs/1000)*1000;
+  }
+  function cairoMidnight(iso){
+    var p=iso.split("-"), guess=Date.UTC(+p[0],+p[1]-1,+p[2],0,0,0);
+    var off=cairoOffsetMs(guess), t=guess-off, off2=cairoOffsetMs(t);
+    if(off2!==off) t=guess-off2;
+    return t;
+  }
+
   /* ---------- table ---------- */
-  var head = document.getElementById("head");
+  var head=document.getElementById("head");
   HEAD.forEach(function(h){ var th=document.createElement("th"); th.textContent=h; head.appendChild(th); });
   var gth=document.createElement("th"); gth.className="gutter"; head.appendChild(gth);
 
-  var body = document.getElementById("body");
-  var cells = [];
-  W.forEach(function(row, ri){
-    var tr = document.createElement("tr");
-    row.forEach(function(it, ci){
-      var td = document.createElement("td");
-      if (!it) { td.className="blank"; tr.appendChild(td); return; }
-      td.className = "day";
-      td.dataset.iso = it.iso;
-      var code = "";
-      if (it.type === "exam") { td.classList.add("exam"); code = CODE[it.title] || ""; }
-      if (it.type === "osce") { td.classList.add("exam"); code = "OSCE"; }
-      if (it.type === "holiday") td.classList.add("holiday");
-      var isA12 = it.batch === "A7:A12";
-      if (isA12) { td.classList.remove("exam"); td.classList.add("a12"); code = "A12"; }
-      td.innerHTML = '<span class="num">' + ar(dayNum(it.iso)) + '</span>' + (code ? '<span class="code">' + code + '</span>' : "");
-      tr.appendChild(td);
-      cells.push(td);
+  var body=document.getElementById("body"), cells=[];
+  W.forEach(function(row,ri){
+    var tr=document.createElement("tr");
+    row.forEach(function(it,ci){
+      var td=document.createElement("td");
+      if(!it){ td.className="blank"; tr.appendChild(td); return; }
+      var today=todayUTC(), past=parse(it.iso) < today, isToday=it.iso===isoOf(today);
+      var cls=["day"], style="";
+      if(past) cls.push("past");
+      if(isToday) cls.push("today");
+      var code="";
+      if(it.type==="holiday"){ cls.push("holiday"); }
+      else {
+        if(MCLS[monthNum(it.iso)]) cls.push(MCLS[monthNum(it.iso)]);
+        if(it.type==="exam"){ cls.push("exam"); code=CODE[it.title]||""; style="background:"+ecolor(it); }
+        else if(it.type==="osce"){
+          code="OSCE";
+          if(it.batch==="A7:A12"){ cls.push("exam","a12"); code="A12"; style="background:"+ecolor(it); }
+          else { cls.push("osce"); style="background:"+ecolor(it)+"22;color:"+ecolor(it)+";box-shadow:inset 0 0 0 1px "+ecolor(it)+"66"; }
+        }
+      }
+      td.className=cls.join(" ");
+      td.dataset.iso=it.iso;
+      if(style) td.setAttribute("style",style);
+      var title=ename(it)+" · "+pretty(it.iso);
+      if(it.type==="osce") title += " · دفعة "+it.batch;
+      if(it.note) title += " · "+it.note;
+      td.setAttribute("title",title);
+      td.innerHTML='<span class="num">'+ar(dayNum(it.iso))+'</span>'+(code?'<span class="code">'+code+'</span>':'');
+      tr.appendChild(td); cells.push(td);
     });
-    var gt = document.createElement("td");
-    gt.className = "gutter";
-    gt.textContent = GUTTER_AT[ri] || "";
-    tr.appendChild(gt);
-    body.appendChild(tr);
+    var gt=document.createElement("td"); gt.className="gutter"; gt.textContent=GUTTER_AT[ri]||"";
+    tr.appendChild(gt); body.appendChild(tr);
   });
+  function isoOf(d){ return d.getUTCFullYear()+"-"+pad(d.getUTCMonth()+1)+"-"+pad(d.getUTCDate()); }
 
-  /* ---------- detail panel ---------- */
-  var dEl = document.getElementById("detail"), dT = document.getElementById("d-title"),
-      dS = document.getElementById("d-sub"), dL = document.getElementById("d-list");
-
+  /* ---------- lookup ---------- */
   function find(iso){
-    for (var w=0; w<W.length; w++) for (var c=0; c<7; c++) if (W[w][c] && W[w][c].iso === iso) return W[w][c];
+    for(var w=0;w<W.length;w++) for(var c=0;c<7;c++) if(W[w][c] && W[w][c].iso===iso) return W[w][c];
     return null;
   }
+  var rows=[];
+  W.forEach(function(r){ r.forEach(function(it){
+    if(!it) return;
+    if(it.type==="exam") rows.push(it);
+    else if(it.type==="osce" && it.batch==="A7:A12") rows.push(it);
+  }); });
+  rows.sort(function(a,b){ return a.iso<b.iso ? -1 : 1; });
+
+  /* ---------- detail panel ---------- */
+  var dEl=document.getElementById("detail"), dT=document.getElementById("d-title"),
+      dS=document.getElementById("d-sub"), dL=document.getElementById("d-list");
+
   function openDay(iso){
-    var e = find(iso) || {iso:iso};
-    var diff = daysBetween(todayUTC(), parse(iso));
-    var when = diff > 0 ? ("باقي " + ar(diff) + " يوم") : (diff === 0 ? "النهاردة" : ("عدّى من " + ar(Math.abs(diff)) + " يوم"));
-    dT.textContent = pretty(iso);
-    var sub = when;
-    if (e.type === "exam") sub = "امتحان · " + e.title + " — " + when;
-    else if (e.type === "osce") sub = e.exam + " · دفعة " + e.batch + (e.batch === "A7:A12" ? " (دفعتك)" : "") + " — " + when;
-    else if (e.type === "holiday") sub = "إجازة — " + when;
-    else if (e.note) sub = e.note + " — " + when;
-    else sub = "يوم عادي، مفيش امتحان — " + when;
-    dS.textContent = sub;
-    var lines = DETAIL[iso] || [];
+    var e=find(iso)||{iso:iso};
+    var diff=daysBetween(todayUTC(), parse(iso));
+    var when = diff>0 ? ("باقي "+ar(diff)+" يوم") : (diff===0 ? "النهاردة" : ("عدّى من "+ar(Math.abs(diff))+" يوم"));
+    var sub;
+    dT.textContent=pretty(iso);
+    if(e.type==="exam") sub="امتحان · "+e.title+" — "+when;
+    else if(e.type==="osce") sub=e.exam+" · دفعة "+e.batch+(e.batch==="A7:A12"?" (دفعتك)":"")+" — "+when;
+    else if(e.type==="holiday") sub="إجازة — "+when;
+    else if(e.note) sub=e.note+" — "+when;
+    else sub="يوم عادي، مفيش امتحان — "+when;
+    dS.textContent=sub;
+    var lines=DETAIL[iso]||[];
     dL.innerHTML = lines.length
-      ? lines.map(function(l){ return "<li>" + l + "</li>"; }).join("")
-      : '<li class="none">' + (e.type === "exam" || e.type === "osce" ? "مفيش تفاصيل إضافية" : "مفيش حاجة في اليوم ده") + '</li>';
-    dEl.hidden = false;
-    cells.forEach(function(c){ c.classList.toggle("sel", c.dataset.iso === iso); });
-    if (dEl.getBoundingClientRect().top > window.innerHeight * 0.7) dEl.scrollIntoView({block:"nearest", behavior:"smooth"});
+      ? lines.map(function(l){ return "<li>"+esc(l)+"</li>"; }).join("")
+      : '<li class="none">'+((e.type==="exam"||e.type==="osce") ? "مفيش تفاصيل إضافية" : "مفيش حاجة في اليوم ده")+'</li>';
+    dEl.hidden=false;
+    cells.forEach(function(c){ c.classList.toggle("sel", c.dataset.iso===iso); });
+    if(dEl.getBoundingClientRect().top > window.innerHeight*0.7) dEl.scrollIntoView({block:"nearest",behavior:"smooth"});
   }
   body.addEventListener("click", function(ev){
-    var td = ev.target.closest("td.day");
-    if (td) openDay(td.dataset.iso);
+    var td=ev.target.closest("td.day");
+    if(td) openDay(td.dataset.iso);
   });
 
   /* ---------- A12-only ---------- */
-  var btn = document.getElementById("a12only");
+  var btn=document.getElementById("a12only");
   btn.addEventListener("click", function(){
-    var on = btn.getAttribute("aria-pressed") === "true";
+    var on=btn.getAttribute("aria-pressed")==="true";
     btn.setAttribute("aria-pressed", String(!on));
     btn.textContent = !on ? "كل الأيام" : "أيام A12 بس";
     cells.forEach(function(c){
-      var e = find(c.dataset.iso);
-      var mine = e && e.batch === "A7:A12";
+      var e=find(c.dataset.iso);
+      var mine=e && e.batch==="A7:A12";
       c.classList.toggle("dim", !on && !mine);
     });
   });
 
   /* ---------- key list ---------- */
-  var key = document.getElementById("key");
-  var today = todayUTC();
-  var rows = [];
-  W.forEach(function(r){ r.forEach(function(it){
-    if (!it) return;
-    if (it.type === "exam") rows.push(it);
-    else if (it.type === "osce" && it.batch === "A7:A12") rows.push(it);
-  }); });
-  rows.sort(function(a,b){ return a.iso < b.iso ? -1 : 1; });
+  var key=document.getElementById("key");
   rows.forEach(function(it){
-    var li = document.createElement("li");
-    var name = it.type === "osce" ? it.exam : SHORT[it.title] || it.title;
-    
-    if (daysBetween(today, parse(it.iso)) >= 0 && !key.querySelector(".is-next")) li.className = "is-next";
-    li.innerHTML = '<span class="k-n">' + name + '</span><span class="k-d">' + shortDate(it.iso) + '</span>';
+    var li=document.createElement("li");
+    if(daysBetween(todayUTC(), parse(it.iso))>=0 && !key.querySelector(".is-next")) li.className="is-next";
+    li.innerHTML='<span class="k-n" style="color:'+ecolor(it)+'">'+esc(ename(it))+'</span><span class="k-d">'+shortDate(it.iso)+'</span>';
     key.appendChild(li);
   });
 
   /* ---------- lectures ---------- */
-  var LECT = [
-    { d: "الأربع 30/12", t: "محاضرة أورام · 10–12 · مدرج الدور التالت" },
-    { d: "الخميس 31/12", t: "نفس الميعاد" },
-    { d: "الأربع 6/1", t: "آخر محاضرة · نفس الميعاد" }
+  var LECT=[
+    { d:"الأربع 30/12", t:"محاضرة أورام · 10–12 · مدرج الدور التالت" },
+    { d:"الخميس 31/12", t:"نفس الميعاد" },
+    { d:"الأربع 6/1", t:"آخر محاضرة · نفس الميعاد" }
   ];
-  var lect = document.getElementById("lect"), lectT = document.getElementById("lectTitle");
-  if (today <= parse("2027-01-06")) {
-    lectT.hidden = false; lect.hidden = false;
-    LECT.forEach(function(l){
-      var li = document.createElement("li");
-      li.innerHTML = '<span class="k-n">' + l.d + '</span><span class="k-d">' + l.t + '</span>';
-      lect.appendChild(li);
+  var lecWrap=document.getElementById("lecwrap");
+  if(todayUTC() <= parse("2027-01-06")){
+    var h='<div class="exm-lec" style="border:1px solid rgba(255,255,255,.09);background:rgba(255,255,255,.022);border-radius:14px;padding:10px 14px 11px;margin:0 0 15px">'+
+      '<div class="exm-lec-k" style="font-size:11.5px;font-weight:700;color:#8FA6B4;margin-bottom:6px">محاضرات أورام</div>'+
+      '<ul class="exm-key" style="list-style:none;margin:0;padding:0">';
+    LECT.forEach(function(l,i){
+      var last = i===LECT.length-1;
+      h+='<li'+(last?' class="is-last"':'')+(last?' style="background:rgba(201,162,74,.12);border-radius:8px;padding:5px 8px;margin:0 -8px;border-top:0"':'')+'>'+
+         '<span class="k-n" style="font-size:12.5px;'+(last?'color:#E2C27E':'color:#C6D6E0')+'">'+esc(ar(l.d))+'</span>'+
+         '<span class="k-d" style="font-size:12px;'+(last?'color:#D6C39A':'color:#93A8B5')+'">'+esc(ar(l.t))+'</span></li>';
     });
+    lecWrap.innerHTML = h + '</ul></div>';
   }
 
-  /* ---------- countdown ---------- */
-  var nxMain = document.getElementById("nxMain"), nxSub = document.getElementById("nxSub");
-  function nextExams(){
-    var out = rows.filter(function(it){ return daysBetween(todayUTC(), parse(it.iso)) >= 0; });
-    return out;
+  /* ---------- countdown hero ---------- */
+  var hero=document.getElementById("hero");
+  var CD={ target:0 };
+  function upcoming(){
+    return rows.filter(function(it){ return daysBetween(todayUTC(), parse(it.iso)) >= 0; });
+  }
+  function renderHero(){
+    var up=upcoming();
+    if(!up.length){
+      CD.target=0;
+      hero.innerHTML='<div class="exm-hero"><div class="exm-hero-k">خلصت</div>'+
+        '<div class="exm-hero-n">كل الامتحانات خلصت</div>'+
+        '<div class="exm-hero-m">الترم التاني يبدأ ١٣ مارس</div></div>';
+      return;
+    }
+    var a=up[0], c=ecolor(a), todayIso=isoOf(todayUTC());
+    var h='<div class="exm-hero" style="border-color:'+c+'88;background:linear-gradient(to left,'+c+'2E,'+c+'0F)">';
+    if(a.iso===todayIso) h+='<div class="exm-hero-now" style="color:'+c+'">النهارده امتحان '+esc(ename(a))+'</div>';
+    h+='<div class="exm-hero-k" style="color:'+c+'">الجاي</div>';
+    h+='<div class="exm-hero-n">'+esc(ename(a))+'</div>';
+    h+='<div class="exm-hero-m">'+pretty(a.iso)+'</div>';
+    CD.target=cairoMidnight(a.iso);
+    var p=cdParts(CD.target);
+    h+='<div class="exm-cd"><div class="exm-cd-k">باقي على يوم الامتحان</div>'+
+       '<div class="exm-cd-row"><span class="exm-cd-n" id="cdD">'+ar(p.d)+'</span><span class="exm-cd-l">يوم</span></div>'+
+       '<div class="exm-cd-sub">'+
+         '<span class="exm-cd-u"><span class="exm-cd-n2" id="cdH">'+ar(pad(p.h))+'</span><span class="exm-cd-l2">ساعة</span></span>'+
+         '<span class="exm-cd-u"><span class="exm-cd-n2" id="cdM">'+ar(pad(p.m))+'</span><span class="exm-cd-l2">دقيقة</span></span>'+
+       '</div></div>';
+    var lines=DETAIL[a.iso]||[];
+    var extra = up[1] ? "وبعده "+esc(ename(up[1]))+" "+shortDate(up[1].iso) : "";
+    if(lines.length || extra){
+      h+='<div class="exm-hero-det">';
+      lines.forEach(function(l){ h+='<p class="exm-hero-line">'+esc(l)+'</p>'; });
+      if(extra) h+='<p class="exm-hero-line" style="color:#8FA6B4">'+extra+'</p>';
+      h+='</div>';
+    }
+    h+='</div>';
+    hero.innerHTML=h;
+  }
+  function cdParts(ms){
+    var diff=Math.max(0, ms-Date.now()), mins=Math.floor(diff/60000);
+    return { d:Math.floor(mins/1440), h:Math.floor((mins%1440)/60), m:mins%60, ms:diff };
   }
   function tick(){
-    var up = nextExams();
-    if (!up.length) { nxMain.textContent = "خلصت الامتحانات"; nxSub.textContent = "الترم التاني يبدأ ١٣ مارس"; return; }
-    var a = up[0];
-    var name = a.type === "osce" ? a.exam : a.title;
-    var ms = targetLocal(a.iso) - Date.now();
-    var d = Math.floor(ms / 86400000), h = Math.floor(ms % 86400000 / 3600000), mi = Math.floor(ms % 3600000 / 60000);
-    var left;
-    if (ms <= 0) left = "النهاردة";
-    else if (d > 0) left = "باقي " + ar(d) + " يوم";
-    else if (h > 0) left = "باقي " + ar(h) + " ساعة و " + ar(mi) + " دقيقة";
-    else left = "باقي " + ar(mi) + " دقيقة";
-    nxMain.innerHTML = '<span class="n">' + left + '</span> · ' + name;
-    nxSub.textContent = pretty(a.iso) + (up[1] ? " — وبعده " + (up[1].type === "osce" ? up[1].exam : up[1].title) + " " + shortDate(up[1].iso) : "");
+    if(!CD.target) return;
+    var p=cdParts(CD.target);
+    var d=document.getElementById("cdD"), hh=document.getElementById("cdH"), mm=document.getElementById("cdM");
+    if(!d||!hh||!mm) return;
+    d.textContent=ar(p.d); hh.textContent=ar(pad(p.h)); mm.textContent=ar(pad(p.m));
+    if(p.ms<=0){ CD.target=0; renderHero(); }
   }
-  tick(); setInterval(tick, 60000);
+  renderHero();
+  setInterval(tick, 1000);
+  setInterval(renderHero, 60000);
+  document.addEventListener("visibilitychange", function(){ if(!document.hidden){ renderHero(); tick(); } });
+  window.addEventListener("pageshow", function(){ renderHero(); tick(); });
 
   /* ---------- service worker ---------- */
-  if ("serviceWorker" in navigator) {
+  if("serviceWorker" in navigator){
     window.addEventListener("load", function(){ navigator.serviceWorker.register("./sw.js").catch(function(){}); });
   }
 })();
