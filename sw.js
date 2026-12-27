@@ -1,4 +1,4 @@
-const CACHE = "exam-schedule-v6";
+const CACHE = "exam-schedule-v7";
 const ASSETS = ["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./icon-512-maskable.png", "./old/", "./old/index.html"];
 
 self.addEventListener("install", function (event) {
