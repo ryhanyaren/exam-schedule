@@ -1,5 +1,5 @@
-const CACHE = "exam-schedule-v7";
-const ASSETS = ["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./icon-512-maskable.png", "./old/", "./old/index.html"];
+const CACHE = "exam-schedule-v8";
+const ASSETS = ["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./icon-512-maskable.png", "./2027/", "./2027/index.html"];
 
 self.addEventListener("install", function (event) {
     event.waitUntil(
